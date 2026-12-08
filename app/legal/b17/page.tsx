@@ -14,14 +14,14 @@ import { Callout, Kpi, KpiStrip, NumberField, PageHeader, Panel, RangeField, Sel
 const CRORE = 10_000_000
 const STATUSES: AssumptionStatus[] = ["Unconfirmed", "Confirmed", "Open item", "Adopted"]
 const PDF_TABLE = [
-  { x: 0, total: "5.29 cr", max: "2.38 cr", leave: "2.91 cr" },
-  { x: 2e7, total: "7.29 cr", max: "3.28 cr", leave: "2.01 cr" },
-  { x: 4e7, total: "9.29 cr", max: "4.18 cr", leave: "1.11 cr" },
-  { x: 6.46e7, total: "11.75 cr", max: "5.29 cr", leave: "nil" },
+  { x: 0, total: 5.29e7, max: 2.38e7, leave: 2.91e7 },
+  { x: 2e7, total: 7.29e7, max: 3.28e7, leave: 2.01e7 },
+  { x: 4e7, total: 9.29e7, max: 4.18e7, leave: 1.11e7 },
+  { x: 6.46e7, total: 11.75e7, max: 5.29e7, leave: 0 },
 ]
 
 export default function B17Page() {
-  const { model, state, set, setRecord, money, canEditRecords } = useDashboard()
+  const { model, state, set, setRecord, money, rates, canEditRecords } = useDashboard()
   const a = state.assumptions
   const x = state.b17
   const cur = model.compliance.current
@@ -62,19 +62,19 @@ export default function B17Page() {
               onChange={(v) => set({ b17: v })}
               format={(v) => money(v)}
               marks={[
-                { value: 0, label: "₹0" },
-                { value: 4e7, label: "4 cr" },
+                { value: 0, label: money(0) },
+                { value: 4e7, label: money(4e7, { digits: 0 }) },
                 { value: pro.breakeven, label: "breakeven" },
-                { value: 120_000_000, label: "12 cr" },
+                { value: 120_000_000, label: money(120_000_000, { digits: 1 }) },
               ]}
             />
             <NumberField
               label="Or type an amount"
-              value={Number((x / CRORE).toFixed(2))}
-              step={0.05}
+              value={Math.round(x / rates.GBP / 1000)}
+              step={5}
               min={0}
-              suffix="₹ crore"
-              onChange={(v) => set({ b17: Math.max(0, v) * CRORE })}
+              suffix="£k"
+              onChange={(v) => set({ b17: Math.max(0, v) * 1000 * rates.GBP })}
             />
             <div className="flex flex-wrap gap-1.5">
               {[0, 2e7, 4e7, pro.breakeven].map((v, i) => (
@@ -147,9 +147,9 @@ export default function B17Page() {
             <ResponsiveContainer width="100%" height={280} initialDimension={{ width: 720, height: 280 }}>
               <LineChart data={curve} margin={{ top: 12, right: 24, bottom: 4, left: 0 }}>
                 <CartesianGrid stroke={CHART.grid} vertical={false} />
-                <XAxis dataKey="x" type="number" domain={[0, 12]} ticks={[0, 2, 4, 6, 8, 10, 12]} tickFormatter={(v: number) => `₹${v} cr`} tick={{ fontSize: 11, fill: CHART.muted }} tickLine={false} axisLine={{ stroke: CHART.axis }} />
+                <XAxis dataKey="x" type="number" domain={[0, 12]} ticks={[0, 2, 4, 6, 8, 10, 12]} tickFormatter={(v: number) => money(v * CRORE, { digits: 0 })} tick={{ fontSize: 11, fill: CHART.muted }} tickLine={false} axisLine={{ stroke: CHART.axis }} />
                 <YAxis domain={[0, 100]} tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 11, fill: CHART.muted }} tickLine={false} axisLine={false} width={44} />
-                <Tooltip content={<ChartTip valueFormatter={(v) => `${v.toFixed(1)}%`} labelFormatter={(l) => `B17 = ₹${Number(l).toFixed(2)} cr`} />} />
+                <Tooltip content={<ChartTip valueFormatter={(v) => `${v.toFixed(1)}%`} labelFormatter={(l) => `B17 = ${money(Number(l) * CRORE)}`} />} />
                 <ReferenceLine y={a.legalCeiling} stroke={STATUS_COLORS.critical} label={{ value: "50% legal", position: "insideTopRight", fontSize: 10, fill: CHART.muted }} />
                 <ReferenceLine y={a.workingCeiling} stroke={STATUS_COLORS.warning} label={{ value: "45% working", position: "insideBottomRight", fontSize: 10, fill: CHART.muted }} />
                 <ReferenceLine x={x / CRORE} stroke={CHART.ink} />
@@ -162,7 +162,7 @@ export default function B17Page() {
             <TableWrap>
               <thead>
                 <tr>
-                  <Th>B17 (₹ cr)</Th>
+                  <Th>B17</Th>
                   <Th align="right">Current</Th>
                   <Th align="right">Proposed</Th>
                 </tr>
@@ -170,7 +170,7 @@ export default function B17Page() {
               <tbody>
                 {curve.filter((_, i) => i % 4 === 0).map((r) => (
                   <tr key={r.x}>
-                    <Td>{r.x.toFixed(2)}</Td>
+                    <Td>{money(r.x * CRORE)}</Td>
                     <Td align="right">{r.current.toFixed(1)}%</Td>
                     <Td align="right">{r.proposed.toFixed(1)}%</Td>
                   </tr>
@@ -206,7 +206,7 @@ export default function B17Page() {
                     <StatusPill tone={c.tone}>{fmtPct(c.util, 1)}</StatusPill>
                   </Td>
                   <Td align="right" className="text-xs text-slate-500">
-                    {r.total} · {r.max} · {r.leave}
+                    {money(r.total)} · {money(r.max)} · {r.leave ? money(r.leave) : "nil"}
                   </Td>
                 </tr>
               )

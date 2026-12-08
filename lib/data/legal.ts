@@ -10,7 +10,7 @@ export const C619_CATEGORIES = [
   { clause: "(d)", text: "Listed debt securities, 3-yr residual maturity", note: "AA ratings proviso (two agencies)" },
   { clause: "(e)", text: "Basel III Tier-1 (AT1) bonds", note: "Excluded on prudence" },
   { clause: "(f)", text: "Infrastructure debt / IDF-MF units", note: "Excluded conservatively" },
-  { clause: "(g)", text: "Listed shares, market cap ≥ ₹5,000 cr", note: "The direct-share trap — fails Gate 2 unless PSU" },
+  { clause: "(g)", text: "Listed shares, market cap ≥ ~£455m", note: "The direct-share trap — fails Gate 2 unless PSU" },
   { clause: "(h)", text: "MF units with ≥65% in Indian-listed shares", note: "Equity funds qualify here" },
   { clause: "(i)", text: "ETFs / index funds replicating Sensex-30 or Nifty-50", note: "Passive universe (B5)" },
 ] as const
@@ -108,12 +108,12 @@ export const INSTRUMENTS: Instrument[] = [
     name: "PSU share",
     group: "Requested",
     gate1: "conditional",
-    gate1Basis: "Circular 619 clause (g) — listed shares with market cap ≥ ₹5,000 cr",
+    gate1Basis: "Circular 619 clause (g) — listed shares with market cap ≥ ~£455m",
     gate2: "pass",
     gate2Basis: "s.11(5)(vii) — shares of public-sector companies",
     tier: "Circular 619 tier",
     consumesCapacity: true,
-    note: "Passes only where the company's market capitalisation is at least ₹5,000 cr.",
+    note: "Passes only where the company's market capitalisation is at least ~£455m.",
   },
   {
     id: "corporate-bond",
@@ -156,7 +156,7 @@ export const INSTRUMENTS: Instrument[] = [
     name: "Direct non-PSU listed share",
     group: "Additional traps",
     gate1: "conditional",
-    gate1Basis: "Circular 619 clause (g) — market cap ≥ ₹5,000 cr",
+    gate1Basis: "Circular 619 clause (g) — market cap ≥ ~£455m",
     gate2: "fail",
     gate2Basis: "s.11(5)(vii) permits shares of public-sector companies only",
     tier: "Not investable",
@@ -222,7 +222,7 @@ export const ASSUMPTIONS: Assumption[] = [
   { id: "B1", text: "Society is a public trust under the MPT Act; s.35 applies", direction: "If wrong, Gate 1 vanishes", confidence: "High", status: "Adopted", evidence: "Charitable educational public trust in {location} (§1.1)", impact: "Whole Gate 1 analysis, including the 50% cap", priority: "High" },
   { id: "B2", text: "Registered under s.12AB (or 10(23C)(vi)); (iiiad) unavailable", direction: "No effect on universe", confidence: "High", status: "Adopted", evidence: "Registration record (not reproduced)", impact: "None on the investable universe", priority: "Low" },
   { id: "B3", text: "50% cap: collective, market value, continuous", direction: "Conservative", confidence: "Medium", status: "Adopted", evidence: "Circular 619 is silent; most restrictive reading adopted (§3.1)", impact: "Creates the need for the 45% working-ceiling buffer", priority: "High" },
-  { id: "B4", text: "\"Trust money\" = investable financial assets, not total property", direction: "Conservative", confidence: "Medium-High", status: "Open item", evidence: "Taken as the ~₹5.29 cr portfolio (§3.2)", impact: "Sets the denominator of the cap — how much may sit in funds at all", priority: "High", openItem: "O1" },
+  { id: "B4", text: "\"Trust money\" = investable financial assets, not total property", direction: "Conservative", confidence: "Medium-High", status: "Open item", evidence: "Taken as the ~£480k portfolio (§3.2)", impact: "Sets the denominator of the cap — how much may sit in funds at all", priority: "High", openItem: "O1" },
   { id: "B5", text: "Clause (i) = Nifty 50 & Sensex 30 only", direction: "Conservative", confidence: "Medium-High", status: "Adopted", evidence: "MoF (DEA) 2015 provenance; RR-07", impact: "Limits the passive universe to Nifty 50 / Sensex 30 trackers", priority: "Medium" },
   { id: "B6", text: "65% tested on actual Indian-listed holdings", direction: "Conservative; moot in practice (all pass)", confidence: "Medium-High", status: "Adopted", evidence: "All 22 funds pass; Parag Parikh by ~5.7 pts", impact: "Drives the monthly L1 check on Parag Parikh", priority: "Medium", openItem: "O4" },
   { id: "B7", text: "No FCRA / no foreign contribution", direction: "Confirmed nil (RR-11)", confidence: "High", status: "Confirmed", evidence: "RR-11", impact: "No FCRA-driven investment restrictions", priority: "Low" },
@@ -230,19 +230,19 @@ export const ASSUMPTIONS: Assumption[] = [
   { id: "B9", text: "Sharia is a preference, not a constraint", direction: "Priced, not assumed", confidence: "Medium", status: "Trustee decision", evidence: "No deed, donor or trustee requirement in the record (§11)", impact: "Sharia sleeve sized at an optional 5%", priority: "Medium", openItem: "O9" },
   { id: "B10", text: "Zero-interest current account satisfies s.35 & 11(5)(iii)", direction: "Enables a Sharia base tier", confidence: "Zero on the fact", status: "Unconfirmed", evidence: "Cited non-interest wording absent from the current Taurus SID (S2)", impact: "Only relevant to a fuller Sharia expression", priority: "Low", openItem: "O7" },
   { id: "B11", text: "Existing holdings not specially sanctioned; pre-date the Circular", direction: "Transition, not universe", confidence: "Zero on the basis", status: "Adopted", evidence: "Commentary: pre-existing holdings need not be force-unwound (§7)", impact: "Supports orderly remediation rather than forced sale", priority: "Medium" },
-  { id: "B12", text: "LLP out of scope", direction: "Removes ₹1.97 cr and a false constraint", confidence: "Medium", status: "Adopted", evidence: "{relatedEntity} is a separate legal entity (§6)", impact: "Excludes ₹1.97 cr (two HDFC funds) from the analysis", priority: "Low" },
+  { id: "B12", text: "LLP out of scope", direction: "Removes ~£179k and a false constraint", confidence: "Medium", status: "Adopted", evidence: "{relatedEntity} is a separate legal entity (§6)", impact: "Excludes ~£179k (two HDFC funds) from the analysis", priority: "Low" },
   { id: "B13", text: "The distributor ({adviser}) acts on Regular plans", direction: "Cost, not universe → Direct", confidence: "High", status: "Adopted", evidence: "All holdings are Regular plans (§6)", impact: "Basis of the Direct-plan fee saving", priority: "Low" },
   { id: "B14", text: "Liquidity sized from the fee cycle, not a % of this portfolio", direction: "Moderate", confidence: "Medium", status: "Unconfirmed", evidence: "No fee-cycle or payroll data available (C10)", impact: "Whether 6% liquidity is adequate cannot be tested from the record", priority: "Medium" },
   { id: "B15", text: "Deed contains no investment restriction beyond statute", direction: "Could only narrow the universe", confidence: "Medium", status: "Unconfirmed", evidence: "Deed not reviewed", impact: "A deed restriction could remove funds from the universe", priority: "Medium" },
   { id: "B16", text: "Financial-model inputs are estimates", direction: "Scale, not universe", confidence: "High on the inconsistencies", status: "Adopted", evidence: "Source documents contained errors (e.g. ABSL gain ten-fold error)", impact: "Fee, return and cost figures are illustrative", priority: "Medium" },
-  { id: "B17", text: "Qualifying base-tier assets ≥ ₹6.46 cr held elsewhere", direction: "Pivotal — enables the 100%-fund portfolio", confidence: "Unconfirmed", status: "Unconfirmed", evidence: "No bank / G-Sec balances outside this portfolio evidenced yet", impact: "Decides whether the portfolio may stay 100% in funds or must place ~₹2.91 cr in the base tier", priority: "Critical", openItem: "O2" },
+  { id: "B17", text: "Qualifying base-tier assets ≥ ~£587k held elsewhere", direction: "Pivotal — enables the 100%-fund portfolio", confidence: "Unconfirmed", status: "Unconfirmed", evidence: "No bank / G-Sec balances outside this portfolio evidenced yet", impact: "Decides whether the portfolio may stay 100% in funds or must place ~₹2.91 cr in the base tier", priority: "Critical", openItem: "O2" },
 ]
 
 /** Portfolio conclusions and the assumptions each rests on (dependency diagram). */
 export const CONCLUSIONS = [
   { id: "C1", label: "100%-fund Core Growth portfolio is cap-compliant", deps: ["B17", "B4", "B3", "B1"], critical: true },
   { id: "C2", label: "Current portfolio breaches the 50% cap", deps: ["B4", "B3", "B1"] },
-  { id: "C3", label: "Fallback migration of ~₹2.91 cr", deps: ["B17", "B4", "B3"], critical: true },
+  { id: "C3", label: "Fallback migration of ~£265k", deps: ["B17", "B4", "B3"], critical: true },
   { id: "C4", label: "Nifty 50 tracker is clause (i) compliant", deps: ["B5"] },
   { id: "C5", label: "Parag Parikh qualifies under clause (h)", deps: ["B6"] },
   { id: "C6", label: "70% equity suits the horizon", deps: ["B8", "B15"] },
@@ -266,8 +266,8 @@ export interface OpenItem {
 }
 
 export const OPEN_ITEMS: OpenItem[] = [
-  { id: "O1", issue: "₹5.29 cr denominator (B4)", why: "Sets how much may sit in funds. If wider, the cap is looser.", action: "Confirm the Society's investable financial assets", status: "Open", assumption: "B4" },
-  { id: "O2", issue: "Qualifying base-tier assets held elsewhere (B17)", why: "Pivotal. If ≥ ₹6.46 cr, the 100%-fund portfolio is compliant; if not, migrate ~₹2.91 cr.", action: "Confirm bank / G-Sec balances outside this portfolio", status: "Open", assumption: "B17" },
+  { id: "O1", issue: "~£480k denominator (B4)", why: "Sets how much may sit in funds. If wider, the cap is looser.", action: "Confirm the Society's investable financial assets", status: "Open", assumption: "B4" },
+  { id: "O2", issue: "Qualifying base-tier assets held elsewhere (B17)", why: "Pivotal. If ≥ ~£587k, the 100%-fund portfolio is compliant; if not, migrate ~£265k.", action: "Confirm bank / G-Sec balances outside this portfolio", status: "Open", assumption: "B17" },
   { id: "O3", issue: "PSU bond / public-security classification", why: "Determines whether PSU bonds are base tier or capped; the one yield pickup for the uncapped tier.", action: "Read s.2(12) bare text (A2)", status: "Open" },
   { id: "O4", issue: "Parag Parikh monthly Gate-1 (L1)", why: "Clears 65% by ~5.7 pts; could dip below in a future month.", action: "Institute a standing monthly check", status: "Control", assumption: "B6" },
   { id: "O5", issue: "Taurus Shariah supervisor (S1)", why: "No named binding supervisor; Sharia assurance unproven.", action: "Written confirmation from Taurus AMC", status: "Open" },

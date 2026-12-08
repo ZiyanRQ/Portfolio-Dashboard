@@ -5,13 +5,12 @@ import { PORTFOLIO_LABELS } from "@/lib/model"
 import { useDashboard } from "@/lib/store"
 import { Callout, Kpi, KpiStrip, NumberField, PageHeader, Panel, Segmented, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
-const LAKH = 100_000
 
 export default function LiquidityPage() {
-  const { state, set, model, money } = useDashboard()
+  const { state, set, model, money, rates } = useDashboard()
   const l = state.liquidity
   const setL = (patch: Partial<typeof l>) => set({ liquidity: { ...l, ...patch } })
-  const monthly = (l.payroll + l.other) * LAKH
+  const monthly = (l.payroll + l.other) * 1000 * rates.GBP
   const required = monthly * l.months
 
   const liquidOf = (key: "current" | "proposed" | "fallback") => {
@@ -34,15 +33,15 @@ export default function LiquidityPage() {
       />
 
       <Callout tone="amber" title="Input required">
-        Monthly payroll and operating costs are not in the source material. Enter the Society&apos;s figures (₹ lakh per month)
+        Monthly payroll and operating costs are not in the source material. Enter the Society&apos;s figures (£k per month)
         to test adequacy. Until then, the breakeven table below shows the largest monthly outflow each sleeve can cover.
       </Callout>
 
       <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
         <Panel title="Operating inputs">
           <div className="space-y-4">
-            <NumberField label="Monthly payroll" value={l.payroll || null} placeholder="e.g. 25" onChange={(v) => setL({ payroll: Math.max(0, v) })} suffix="₹ lakh / month" step={0.5} min={0} />
-            <NumberField label="Other operating costs" value={l.other || null} placeholder="e.g. 5" onChange={(v) => setL({ other: Math.max(0, v) })} suffix="₹ lakh / month" step={0.5} min={0} />
+            <NumberField label="Monthly payroll" value={l.payroll || null} placeholder="e.g. 20" onChange={(v) => setL({ payroll: Math.max(0, v) })} suffix="£k / month" step={0.5} min={0} />
+            <NumberField label="Other operating costs" value={l.other || null} placeholder="e.g. 4" onChange={(v) => setL({ other: Math.max(0, v) })} suffix="£k / month" step={0.5} min={0} />
             <div className="space-y-1">
               <div className="text-xs font-medium text-slate-600">Desired reserve period</div>
               <Segmented<"1" | "2" | "3" | "6">
