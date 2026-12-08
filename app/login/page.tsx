@@ -52,7 +52,7 @@ function LoginForm() {
 
   return (
     <div className="mx-auto w-full max-w-sm pt-6 md:pt-16">
-      <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
         <div className="mb-5 flex items-center gap-3">
           <div className="flex size-9 items-center justify-center rounded-md bg-slate-900 text-white">
             <LockKeyhole className="size-4" />

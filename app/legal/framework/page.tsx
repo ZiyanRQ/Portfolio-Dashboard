@@ -112,7 +112,7 @@ export default function FrameworkPage() {
         <TwoGateDiagram />
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Gate 1 — Maharashtra law" description="MPT Act 1950 s.35; Circular 619 (21 July 2025)">
           <ul className="space-y-2 text-sm text-slate-700">
             <li>
@@ -211,7 +211,7 @@ export default function FrameworkPage() {
       </Panel>
 
       <Panel title="Base tier vs Circular 619 tier" description="The instrument itself determines the regulatory tier — not what it economically owns">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           <div>
             <div className="mb-2 flex items-center gap-2">
               <StatusPill tone="green">Base tier — uncapped</StatusPill>

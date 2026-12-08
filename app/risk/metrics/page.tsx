@@ -57,7 +57,7 @@ export default function RiskMetricsPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <Kpi label={`${PORTFOLIO_LABELS[state.portfolioView]} — portfolio beta`} value={`~${fmtNum(m.beta)}`} sub={`Equity sleeve ${m.equitySleeveBeta === null ? "—" : fmtNum(m.equitySleeveBeta)}`} provenance="estimated" />
         <Kpi label="Alpha-attribution proxy" value={fmtPP(m.alphaProxy)} provenance="estimated" href="/risk/attribution" />
         <Kpi label="Expected return / volatility" value={`${fmtRate(m.expectedReturn)} / ${fmtRate(m.volatility)}`} sub="Illustrative" provenance="assumption" href="/risk/scenarios" />

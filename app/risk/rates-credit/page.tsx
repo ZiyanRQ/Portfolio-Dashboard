@@ -55,7 +55,7 @@ export default function RatesCreditPage() {
         }
       />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
         <Panel title="Rate shock">
           <RangeField
             label="Parallel yield change"
@@ -85,7 +85,7 @@ export default function RatesCreditPage() {
         </Panel>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
             <Kpi label="Debt sleeve impact" value={sleeveValue > 0 ? fmtRate((sleeveImpact / sleeveValue) * 100, 2, true) : "—"} sub={money(sleeveImpact, { sign: true })} provenance="estimated" />
             <Kpi label="Whole-portfolio impact" value={fmtRate(portfolioPct, 2, true)} sub={money((portfolioPct / 100) * m.value, { sign: true })} provenance="estimated" />
             <Kpi label="Debt-sleeve duration" value={m.duration.fiSleeve === null ? "—" : `${fmtNum(m.duration.fiSleeve)} yrs`} provenance="estimated" />

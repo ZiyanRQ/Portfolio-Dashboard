@@ -35,7 +35,7 @@ export default function CapacityPage() {
         }
       />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <Panel title={`${PORTFOLIO_LABELS[key]} portfolio`} description={c.label}>
           <div className="grid items-center gap-6 md:grid-cols-[minmax(0,320px)_1fr]">
             <CapacityGauge util={c.util} tone={c.tone} size={320} />
@@ -93,7 +93,7 @@ export default function CapacityPage() {
         </Panel>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-3">
         {KEYS.map((k) => (
           <Panel key={k} title={PORTFOLIO_LABELS[k]} actions={<StatusPill tone={model.compliance[k].tone}>{fmtPct(model.compliance[k].util, 1)}</StatusPill>}>
             <CapacityGauge util={model.compliance[k].util} tone={model.compliance[k].tone} size={220} />

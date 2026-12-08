@@ -22,7 +22,7 @@ export default function ProgressPage() {
         description="The actual allocation after the actions marked complete, against the start point and the target."
       />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         <Kpi label="Progress by value" value={fmtPct(t.valueProgress, 0)} sub={<Meter value={t.valueProgress} className="mt-1" />} provenance="calculated" />
         <Kpi label="Actions complete" value={`${t.completed} / ${model.actions.length}`} sub={<Meter value={t.countProgress} className="mt-1" />} provenance="calculated" />
         <Kpi label="Cash awaiting reinvestment" value={money(t.cash)} sub="Bank account (base tier)" provenance="calculated" tone={t.cash > 0 ? "amber" : undefined} />
@@ -52,7 +52,7 @@ export default function ProgressPage() {
         </div>
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Panel title="Actual holdings">
           <TableWrap>
             <thead>

@@ -39,7 +39,7 @@ export default function ProposedPortfolioPage() {
         </Callout>
       )}
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         <Kpi label="Equity / income / liquidity" value={`${fmtPct(m.equity, 0)} / ${fmtPct(m.fixedIncome, 0)} / ${fmtPct(m.liquidity, 0)}`} provenance="calculated" />
         <Kpi label="Whole-portfolio beta" value={`~${fmtNum(m.beta)}`} sub={`Equity sleeve ~${m.equitySleeveBeta === null ? "—" : fmtNum(m.equitySleeveBeta)}`} provenance="estimated" />
         <Kpi label="Alpha proxy" value={fmtPP(m.alphaProxy)} provenance="estimated" />
@@ -138,7 +138,7 @@ export default function ProposedPortfolioPage() {
         </p>
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-6 lg:grid-cols-3">
         <Panel title="By asset class & regulatory tier">
           <StackBar segments={classSegments(m)} />
           <div className="mt-4 grid grid-cols-2 gap-2 text-xs">

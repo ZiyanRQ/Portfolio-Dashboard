@@ -8,6 +8,7 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   CheckCircle2,
+  ChevronDown,
   CircleDashed,
   Info,
   XCircle,
@@ -23,37 +24,37 @@ const PROVENANCE: Record<ProvenanceKind, { label: string; dot: string; cls: stri
   measured: {
     label: "Measured",
     dot: "bg-teal-600",
-    cls: "border-teal-200 bg-teal-50 text-teal-800",
+    cls: "bg-teal-50/70 text-teal-800",
     help: "Taken directly from the portfolio statement or fund disclosures.",
   },
   calculated: {
     label: "Calculated",
     dot: "bg-blue-600",
-    cls: "border-blue-200 bg-blue-50 text-blue-800",
+    cls: "bg-blue-50/70 text-blue-800",
     help: "Derived arithmetically from measured inputs and the current weights.",
   },
   estimated: {
     label: "Estimated",
     dot: "bg-amber-500",
-    cls: "border-amber-200 bg-amber-50 text-amber-900",
+    cls: "bg-amber-50/80 text-amber-900",
     help: "An approximation (e.g. holdings-based proxy or duration approximation).",
   },
   assumption: {
     label: "Assumption-based",
     dot: "bg-violet-600",
-    cls: "border-violet-200 bg-violet-50 text-violet-800",
+    cls: "bg-violet-50/70 text-violet-800",
     help: "Depends on an illustrative input or a B-register assumption.",
   },
   unconfirmed: {
     label: "Unconfirmed",
     dot: "bg-red-600",
-    cls: "border-red-200 bg-red-50 text-red-800",
+    cls: "bg-red-50/70 text-red-800",
     help: "Depends on a fact that has not yet been confirmed.",
   },
   na: {
     label: "Not available",
     dot: "bg-slate-400",
-    cls: "border-slate-200 bg-slate-50 text-slate-600",
+    cls: "bg-slate-100/80 text-slate-600",
     help: "The source material does not support a figure.",
   },
 }
@@ -64,7 +65,7 @@ export function Provenance({ kind, className, label }: { kind: ProvenanceKind; c
     <span
       title={p.help}
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-px text-[10px] font-medium leading-4 whitespace-nowrap",
+        "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-px text-[10px] font-medium leading-4 whitespace-nowrap",
         p.cls,
         className
       )}
@@ -95,11 +96,11 @@ export function NA({ reason = "Not available" }: { reason?: string }) {
 export type Tone = "green" | "amber" | "red" | "neutral" | "blue"
 
 const TONE: Record<Tone, { cls: string; icon: React.ComponentType<{ className?: string }> }> = {
-  green: { cls: "border-emerald-200 bg-emerald-50 text-emerald-800", icon: CheckCircle2 },
-  amber: { cls: "border-amber-200 bg-amber-50 text-amber-900", icon: AlertTriangle },
-  red: { cls: "border-red-200 bg-red-50 text-red-800", icon: XCircle },
-  neutral: { cls: "border-slate-200 bg-slate-50 text-slate-700", icon: CircleDashed },
-  blue: { cls: "border-blue-200 bg-blue-50 text-blue-800", icon: Info },
+  green: { cls: "border-transparent bg-emerald-50 text-emerald-800", icon: CheckCircle2 },
+  amber: { cls: "bg-amber-50/80 text-amber-900", icon: AlertTriangle },
+  red: { cls: "bg-red-50/70 text-red-800", icon: XCircle },
+  neutral: { cls: "border-transparent bg-slate-100/70 text-slate-700", icon: CircleDashed },
+  blue: { cls: "bg-blue-50/70 text-blue-800", icon: Info },
 }
 
 export function StatusPill({
@@ -118,7 +119,7 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap",
         t.cls,
         className
       )}
@@ -143,7 +144,7 @@ export function Callout({
   const t = TONE[tone]
   const Icon = t.icon
   return (
-    <div className={cn("flex gap-2.5 rounded-lg border px-3.5 py-3 text-sm", t.cls, className)}>
+    <div className={cn("flex gap-3 rounded-xl border px-4 py-3.5 text-sm", t.cls, className)}>
       <Icon className="mt-0.5 size-4 shrink-0" />
       <div className="min-w-0 space-y-1 leading-relaxed">
         {title && <div className="font-semibold">{title}</div>}
@@ -167,11 +168,11 @@ export function PageHeader({
   actions?: React.ReactNode
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-3">
-      <div className="min-w-0 max-w-3xl space-y-1">
-        {eyebrow && <div className="text-xs font-semibold tracking-wider text-slate-500 uppercase">{eyebrow}</div>}
-        <h2 className="text-xl font-semibold tracking-tight text-slate-900">{title}</h2>
-        {description && <p className="text-sm leading-relaxed text-slate-600">{description}</p>}
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0 max-w-3xl space-y-2">
+        {eyebrow && <div className="text-xs font-medium tracking-wide text-[#2a78d6]">{eyebrow}</div>}
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-900 md:text-[28px] md:leading-tight">{title}</h2>
+        {description && <p className="text-[15px] leading-relaxed text-slate-500">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -182,7 +183,7 @@ export function SectionTabs({ tabs }: { tabs: { href: string; label: string }[] 
   const pathname = usePathname()
   return (
     <nav aria-label="Section" className="-mx-1 overflow-x-auto">
-      <div className="flex min-w-max gap-1 border-b border-slate-200 px-1">
+      <div className="inline-flex min-w-max gap-1 rounded-full bg-slate-200/50 p-1">
         {tabs.map((t) => {
           const active = pathname === t.href
           return (
@@ -191,10 +192,10 @@ export function SectionTabs({ tabs }: { tabs: { href: string; label: string }[] 
               href={t.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "-mb-px border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors",
+                "rounded-full px-4 py-1.5 text-sm whitespace-nowrap transition-colors",
                 active
-                  ? "border-slate-900 text-slate-900"
-                  : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800"
+                  ? "bg-white font-medium text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
+                  : "text-slate-500 hover:text-slate-900"
               )}
             >
               {t.label}
@@ -224,18 +225,18 @@ export function Panel({
   footer?: React.ReactNode
 }) {
   return (
-    <section className={cn("flex min-w-0 flex-col rounded-lg border border-slate-200 bg-white", className)}>
+    <section className={cn("flex min-w-0 flex-col rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]", className)}>
       {(title || actions) && (
-        <header className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 px-4 py-3">
-          <div className="min-w-0 space-y-0.5">
-            {title && <h3 className="text-sm font-semibold text-slate-900">{title}</h3>}
-            {description && <p className="text-xs leading-relaxed text-slate-500">{description}</p>}
+        <header className="flex flex-wrap items-start justify-between gap-3 px-6 pt-5">
+          <div className="min-w-0 space-y-1">
+            {title && <h3 className="text-[15px] font-semibold text-slate-900">{title}</h3>}
+            {description && <p className="text-[13px] leading-relaxed text-slate-400">{description}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </header>
       )}
-      <div className={cn("min-w-0 flex-1 p-4", bodyClassName)}>{children}</div>
-      {footer && <footer className="border-t border-slate-100 px-4 py-2.5 text-xs text-slate-500">{footer}</footer>}
+      <div className={cn("min-w-0 flex-1 px-6 pt-5 pb-6", bodyClassName)}>{children}</div>
+      {footer && <footer className="border-t border-slate-100 px-6 py-3.5 text-xs text-slate-500">{footer}</footer>}
     </section>
   )
 }
@@ -257,31 +258,38 @@ export function Kpi({
   href?: string
   className?: string
 }) {
-  const accent =
+  const dot =
     tone === "green"
-      ? "before:bg-emerald-500"
+      ? "bg-emerald-500"
       : tone === "amber"
-        ? "before:bg-amber-400"
+        ? "bg-amber-400"
         : tone === "red"
-          ? "before:bg-red-500"
+          ? "bg-red-500"
           : tone === "blue"
-            ? "before:bg-blue-500"
-            : "before:bg-transparent"
+            ? "bg-[#2a78d6]"
+            : null
   const body = (
     <div
       className={cn(
-        "relative flex h-full flex-col gap-1 overflow-hidden rounded-lg border border-slate-200 bg-white px-3.5 py-3 before:absolute before:inset-y-0 before:left-0 before:w-[3px]",
-        accent,
-        href && "transition-colors hover:border-slate-300 hover:bg-slate-50/60",
+        "flex h-full flex-col gap-1 rounded-2xl border border-slate-200/70 bg-white px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]",
+        href && "transition-colors hover:border-slate-300",
         className
       )}
     >
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-medium text-slate-500">{label}</span>
-        {provenance && <Provenance kind={provenance} />}
+      <div className="flex min-h-[2lh] items-start justify-between gap-2 text-[13px] leading-snug">
+        <span className="flex items-baseline gap-1.5 text-slate-500">
+          {dot && <span className={cn("size-1.5 shrink-0 -translate-y-px rounded-full", dot)} aria-hidden />}
+          {label}
+        </span>
+        {href && <ArrowUpRight className="size-3.5 shrink-0 text-slate-300" aria-hidden />}
       </div>
-      <div className="text-xl font-semibold tracking-tight text-slate-900">{value}</div>
-      {sub && <div className="text-xs leading-snug text-slate-500">{sub}</div>}
+      <div className="space-y-2">
+        <div className="text-2xl leading-tight font-semibold tracking-tight text-slate-900 tabular-nums">{value}</div>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {provenance && <Provenance kind={provenance} />}
+          {sub && <span className="text-xs leading-snug text-slate-400">{sub}</span>}
+        </div>
+      </div>
     </div>
   )
   return href ? (
@@ -314,7 +322,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className={cn("inline-flex shrink-0 rounded-md border border-slate-200 bg-slate-100 p-0.5", className)}
+      className={cn("inline-flex shrink-0 rounded-full bg-slate-100 p-0.5", className)}
     >
       {options.map((o) => {
         const active = o.value === value
@@ -326,9 +334,9 @@ export function Segmented<T extends string>({
             aria-checked={active}
             onClick={() => onChange(o.value)}
             className={cn(
-              "rounded-[5px] font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none",
-              size === "xs" ? "px-2 py-0.5 text-xs" : "px-2.5 py-1 text-xs sm:text-[13px]",
-              active ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"
+              "rounded-full font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none",
+              size === "xs" ? "px-2.5 py-0.5 text-xs" : "px-3 py-1 text-xs sm:text-[13px]",
+              active ? "bg-white text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.1)]" : "text-slate-500 hover:text-slate-800"
             )}
           >
             {o.label}
@@ -379,7 +387,7 @@ export function RangeField({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1.5 w-full cursor-pointer accent-slate-800"
+        className="h-1.5 w-full cursor-pointer accent-[#2a78d6]"
       />
       {marks && (
         <div className="relative h-3 text-[10px] text-slate-400">
@@ -431,7 +439,7 @@ export function NumberField({
       <label htmlFor={id} className="text-xs font-medium text-slate-600">
         {label}
       </label>
-      <div className="flex h-8 items-center rounded-md border border-slate-200 bg-white focus-within:border-slate-400 focus-within:ring-2 focus-within:ring-slate-200">
+      <div className="flex h-9 items-center rounded-2xl border border-slate-200/70 bg-white focus-within:border-slate-400 focus-within:ring-2 focus-within:ring-slate-200">
         {prefix && <span className="pl-2.5 text-sm text-slate-400">{prefix}</span>}
         <input
           id={id}
@@ -485,7 +493,7 @@ export function SelectField({
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
-        className="h-8 w-full rounded-md border border-slate-200 bg-white px-2 text-sm text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
+        className="h-9 w-full rounded-2xl border border-slate-200/70 bg-white px-2.5 text-sm text-slate-900 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500"
       >
         {groups.map((g) =>
           g ? (
@@ -563,7 +571,7 @@ export function Stat({
         <span className="truncate">{label}</span>
         {provenance && <Provenance kind={provenance} />}
       </div>
-      <div className="text-base font-semibold text-slate-900">{value}</div>
+      <div className="text-lg font-semibold tracking-tight text-slate-900">{value}</div>
       {hint && <div className="text-[11px] leading-snug text-slate-500">{hint}</div>}
     </div>
   )
@@ -583,7 +591,7 @@ export function Formula({ children }: { children: React.ReactNode }) {
 
 export function TableWrap({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("-mx-4 overflow-x-auto px-4", className)}>
+    <div className={cn("-mx-6 overflow-x-auto px-6", className)}>
       <table className="w-full min-w-max border-collapse text-sm">{children}</table>
     </div>
   )
@@ -593,7 +601,7 @@ export function Th({ children, className, align = "left" }: { children?: React.R
   return (
     <th
       className={cn(
-        "border-b border-slate-200 px-2 py-2 text-[11px] font-semibold tracking-wide whitespace-nowrap text-slate-500 uppercase first:pl-0 last:pr-0",
+        "border-b border-slate-100 px-3 py-2.5 text-xs font-medium whitespace-nowrap text-slate-400 first:pl-0 last:pr-0",
         align === "right" ? "text-right" : align === "center" ? "text-center" : "text-left",
         className
       )}
@@ -618,12 +626,45 @@ export function Td({
     <td
       colSpan={colSpan}
       className={cn(
-        "border-b border-slate-100 px-2 py-2 align-middle text-slate-700 first:pl-0 last:pr-0",
+        "border-b border-slate-100/80 px-3 py-3 align-middle text-slate-700 first:pl-0 last:pr-0",
         align === "right" ? "text-right tabular-nums" : align === "center" ? "text-center" : "text-left",
         className
       )}
     >
       {children}
     </td>
+  )
+}
+
+// ─── Progressive disclosure ───────────────────────────────────────────────
+
+export function Disclosure({
+  summary,
+  hint,
+  defaultOpen = false,
+  children,
+  className,
+}: {
+  summary: React.ReactNode
+  hint?: React.ReactNode
+  defaultOpen?: boolean
+  children: React.ReactNode
+  className?: string
+}) {
+  const [open, setOpen] = React.useState(defaultOpen)
+  return (
+    <div className={cn("space-y-4", className)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="group inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900"
+      >
+        <ChevronDown className={cn("size-4 text-slate-400 transition-transform", open && "rotate-180")} />
+        {summary}
+        {hint && <span className="font-normal text-slate-400">{hint}</span>}
+      </button>
+      {open && children}
+    </div>
   )
 }

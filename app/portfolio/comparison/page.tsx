@@ -136,7 +136,7 @@ export default function ComparisonPage() {
         </p>
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Allocation — before and after" description="By portfolio role and by asset class">
           <div className="space-y-4">
             {[
@@ -189,7 +189,7 @@ export default function ComparisonPage() {
       </div>
 
       <Panel title="Regular vs Direct costs" description="Assumption-based: blended Direct-plan cost plus the Regular-plan differential">
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-3">
           <div className="rounded-md bg-slate-50 p-3">
             <div className="text-xs text-slate-500">Current annual fees (all Regular)</div>
             <div className="text-lg font-semibold text-slate-900">{money(cur.annualFees)}</div>

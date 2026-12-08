@@ -87,7 +87,7 @@ export default function ExposurePage() {
         />
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Panel
           title="Sector exposure"
           actions={<Provenance kind="na" label="Look-through incomplete" />}

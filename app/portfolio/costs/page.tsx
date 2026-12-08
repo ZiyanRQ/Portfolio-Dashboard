@@ -38,7 +38,7 @@ export default function CostsPage() {
         }
       />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
         <Panel title="Assumptions">
           <div className="space-y-5">
             <RangeField
@@ -80,7 +80,7 @@ export default function CostsPage() {
         </Panel>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
             <Kpi label="Annual saving" value={money(annual)} sub={`${fmtRate(f.diff, 2)} × ${money(value)}`} provenance="assumption" tone="green" />
             <Kpi label="5-year saving" value={money(annual * 5)} sub="Simple, uncompounded" provenance="assumption" />
             <Kpi label="10-year saving" value={money(annual * 10)} sub="Simple, uncompounded" provenance="assumption" />

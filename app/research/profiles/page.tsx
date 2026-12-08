@@ -30,7 +30,7 @@ export default function ProfilesPage() {
         title="Fund profiles"
         description="Everything the proposal records about each fund: performance, risk, Phase 3 scores, legal classification, role and monitoring."
       />
-      <div className="grid items-start gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
         <Panel bodyClassName="p-2">
           <div className="mb-2 flex items-center gap-2 rounded-md border border-slate-200 px-2">
             <Search className="size-4 text-slate-400" />

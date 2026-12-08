@@ -70,7 +70,7 @@ export default function CalendarPage() {
         actions={<SharedStatus />}
       />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
         {counts.map(({ s, n }) => (
           <Kpi key={s} label={s} value={n} tone={n > 0 ? (TONE[s] === "neutral" ? undefined : TONE[s]) : undefined} />
         ))}

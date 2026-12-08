@@ -37,7 +37,7 @@ export default function CurrentPortfolioPage() {
         description={`Reconstructed from ${identity.statementSource} dated ${SOCIETY.statementDate}. All holdings are Regular-Growth. ${identity.relatedEntity} is a separate legal entity and is excluded (B12).`}
       />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         <Kpi label="Market value" value={money(m.value)} provenance="measured" />
         <Kpi label="Unrealised gain (equity)" value={money(REPORTED_UNREALISED_GAIN, { sign: true })} sub={`+${REPORTED_UNREALISED_GAIN_PCT}% on the equity book`} provenance="measured" />
         <Kpi label="Equity / liquidity" value={`${fmtPct(m.equity)} / ${fmtPct(m.liquidity)}`} provenance="measured" tone="red" />
@@ -125,7 +125,7 @@ export default function CurrentPortfolioPage() {
         </p>
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Allocation & concentration" description={`Weights against the ${LIMITS.maxPosition}% maximum position size (§21).`}>
           <HBars
             rows={m.sorted.map((p) => ({

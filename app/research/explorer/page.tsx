@@ -210,7 +210,7 @@ export default function ExplorerPage() {
       />
 
       <Panel title="Filters" description="Scope every chart and table below">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8">
           <SelectField label="Fund category" value={category} onChange={setCategory} options={[{ value: "all", label: "All categories" }, ...categories.map((c) => ({ value: c, label: c }))]} />
           <RangeField label="Minimum P3 score" value={minScore} min={0} max={10} step={0.1} onChange={setMinScore} format={(v) => (v === 0 ? "Any" : v.toFixed(1))} />
           <SelectField label="Risk band" value={risk} onChange={setRisk} options={[{ value: "all", label: "All" }, ...Object.keys(RISK_ORD).map((r) => ({ value: r, label: r }))]} />

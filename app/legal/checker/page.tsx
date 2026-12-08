@@ -118,7 +118,7 @@ export default function CheckerPage() {
       {selected.length === 0 ? (
         <Callout tone="neutral">Select an instrument above.</Callout>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2">
           {INSTRUMENTS.filter((i) => selected.includes(i.id)).map((i) => (
             <InstrumentCard key={i.id} i={i} />
           ))}

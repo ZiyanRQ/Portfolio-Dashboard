@@ -71,7 +71,7 @@ export default function PlanPage() {
         </Callout>
       )}
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         <Kpi label="Actions" value={actions.length} sub={`${model.transition.completed} complete`} provenance="calculated" />
         <Kpi label="Total sells" value={money(sells.reduce((s, a) => s + a.tradeAmount, 0))} provenance="calculated" />
         <Kpi label="Total buys" value={money(buys.reduce((s, a) => s + a.tradeAmount, 0))} provenance="calculated" />

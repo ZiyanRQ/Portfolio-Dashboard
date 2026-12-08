@@ -55,7 +55,7 @@ export default function SubstitutionPage() {
         </Callout>
       )}
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <Panel title="Holdings" description={`${substituted} substitution${substituted === 1 ? "" : "s"} from the original recommendation`}>
           <TableWrap>
             <thead>

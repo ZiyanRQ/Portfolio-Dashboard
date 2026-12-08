@@ -41,7 +41,7 @@ export default function ShariaPage() {
         description="Sharia screening is treated as an optional trustee preference, not a binding constraint (B9): priced, not assumed. Changing the Sharia share moves weight to or from conventional equity pro-rata, keeping total equity unchanged."
       />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
         <Panel title="Trustee preference">
           <div className="space-y-5">
             <Segmented<Pref>
@@ -88,7 +88,7 @@ export default function ShariaPage() {
         </Panel>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
             <Kpi label="Sharia exposure" value={fmtPct(m.sharia, 1)} sub={money(m.sharia * m.value)} provenance="calculated" />
             <Kpi label="Estimated opportunity cost" value={`${money(oppCost)} / yr`} sub={`${fmtNum(a.shariaShortfall, 1)} pp × Sharia sleeve`} provenance="assumption" />
             <Kpi
@@ -205,7 +205,7 @@ export default function ShariaPage() {
         </TableWrap>
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Callout tone="amber" title="Reconciliation note R2 — opportunity cost">
           The proposal prices the 5% sleeve at “~2 pp ≈ ₹1.5 L a year” and a fully Sharia corpus at “up to ~₹25 L”. On the
           stated inputs, 2 pp × 5% × ₹5.29 cr = {money(PORTFOLIO_VALUE * 0.05 * 0.02)}. The printed ₹1.5 L implies ~

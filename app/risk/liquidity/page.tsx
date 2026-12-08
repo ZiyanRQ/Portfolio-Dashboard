@@ -38,7 +38,7 @@ export default function LiquidityPage() {
         to test adequacy. Until then, the breakeven table below shows the largest monthly outflow each sleeve can cover.
       </Callout>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
         <Panel title="Operating inputs">
           <div className="space-y-4">
             <NumberField label="Monthly payroll" value={l.payroll || null} placeholder="e.g. 25" onChange={(v) => setL({ payroll: Math.max(0, v) })} suffix="₹ lakh / month" step={0.5} min={0} />
@@ -69,7 +69,7 @@ export default function LiquidityPage() {
         </Panel>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
             <Kpi label="Required reserve" value={hasInput ? money(required) : "Requires input"} sub={`${l.months} month${l.months > 1 ? "s" : ""} of expenditure`} provenance={hasInput ? "assumption" : "na"} />
             <Kpi label="Current liquid assets" value={money(cur.total)} sub={`ABSL Liquid ${fmtPct(model.current.liquidity, 1)}`} provenance="measured" tone={hasInput ? (cur.total >= required ? "green" : "red") : undefined} />
             <Kpi label="Proposed liquid allocation" value={money(pro.total)} sub={`${fmtPct(model.proposed.liquidity, 0)} liquid${l.includeDebt ? " + debt funds" : ""}`} provenance="calculated" tone={hasInput ? (pro.total >= required ? "green" : "red") : undefined} />

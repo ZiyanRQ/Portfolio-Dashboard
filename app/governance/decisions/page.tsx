@@ -37,13 +37,13 @@ export default function DecisionsPage() {
         actions={<SharedStatus />}
       />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {counts.map(({ s, n }) => (
           <Kpi key={s} label={s} value={n} tone={n > 0 && s !== "Deferred" ? TONE[s] : undefined} />
         ))}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         {TRUSTEE_DECISIONS.map((d) => {
           const rec = state.decisions[d.id]
           const status = statusOf(d.id)

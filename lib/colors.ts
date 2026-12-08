@@ -49,8 +49,8 @@ export const STATUS_COLORS = {
 } as const
 
 export const CHART = {
-  grid: "#e5e7eb",
-  axis: "#94a3b8",
+  grid: "#eef1f5",
+  axis: "#a3adbb",
   ink: "#0f172a",
   muted: "#64748b",
   neutral: "#cbd5e1",

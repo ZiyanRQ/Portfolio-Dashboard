@@ -77,7 +77,7 @@ export default function ScenariosPage() {
         </Callout>
       )}
 
-      <div className="grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
         <Panel title="Assumptions">
           <div className="space-y-4">
             <RangeField label="Equity allocation" value={s.equityWeight} min={0} max={100} step={1} onChange={(v) => update({ equityWeight: v, liquidityWeight: Math.min(s.liquidityWeight, 100 - v) })} format={(v) => `${v}%`} />
@@ -114,7 +114,7 @@ export default function ScenariosPage() {
         </Panel>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
             <Kpi label="Expected nominal return" value={fmtRate(r.steadyReturn, 2)} sub={`Net of ${state.assumptions.directTer}% Direct-plan cost`} provenance="assumption" />
             <Kpi label="Expected real return" value={fmtRate(r.realReturn, 2)} sub={`After ${s.inflation}% inflation`} provenance="assumption" />
             <Kpi label="Year-1 return" value={fmtRate(r.year1Return, 1, true)} sub={s.year1Override ? "Includes the drawdown year" : "Includes rate revaluation"} provenance="assumption" tone={r.year1Return < 0 ? "red" : undefined} />

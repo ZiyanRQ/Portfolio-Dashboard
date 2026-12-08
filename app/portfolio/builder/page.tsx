@@ -105,7 +105,7 @@ export default function BuilderPage() {
         </Callout>
       )}
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <Panel
           title="Fund weights"
           description="Drag a slider or type a weight. Changes are saved in this browser."

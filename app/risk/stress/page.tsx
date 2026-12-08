@@ -65,7 +65,7 @@ export default function StressPage() {
         description="Scenarios, not forecasts. Move the slider to apply an Indian-equity market move to each portfolio."
       />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
         <Panel title="Shock controls">
           <div className="space-y-5">
             <RangeField

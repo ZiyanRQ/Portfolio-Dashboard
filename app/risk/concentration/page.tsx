@@ -92,7 +92,7 @@ export default function ConcentrationPage() {
         </p>
       </Panel>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Panel
           title="Concentration curve"
           description="Cumulative weight held by the largest n holdings. The flatter the curve, the more diversified."

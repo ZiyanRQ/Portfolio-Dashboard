@@ -42,14 +42,14 @@ export default function TradesPage() {
       />
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-3">
+        <div className="rounded-2xl border border-slate-200/70 bg-white px-4 py-3">
           <div className="flex justify-between text-xs text-slate-500">
             <span>Progress by value traded</span>
             <span className="font-semibold text-slate-900">{Math.round(model.transition.valueProgress * 100)}%</span>
           </div>
           <Meter value={model.transition.valueProgress} className="mt-2" />
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-3">
+        <div className="rounded-2xl border border-slate-200/70 bg-white px-4 py-3">
           <div className="flex justify-between text-xs text-slate-500">
             <span>Actions complete</span>
             <span className="font-semibold text-slate-900">

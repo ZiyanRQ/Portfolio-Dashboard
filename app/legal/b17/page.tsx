@@ -50,7 +50,7 @@ export default function B17Page() {
         description="If the Society holds qualifying base-tier instruments (bank deposits, G-Secs, T-Bills) outside this portfolio, they satisfy part or all of the base-tier requirement — and more of this portfolio may sit in funds. Establishing this figure is the single highest-value verification step (O2)."
       />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
         <Panel title="Input">
           <div className="space-y-5">
             <RangeField
@@ -119,7 +119,7 @@ export default function B17Page() {
             </div>
           </Panel>
 
-          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
             <Kpi label="Total trust money" value={money(pro.total)} sub={`${money(PORTFOLIO_VALUE)} portfolio + ${money(x)}`} provenance="unconfirmed" />
             <Kpi label="50% Circular 619 maximum" value={money(pro.legalCap)} provenance="calculated" />
             <Kpi label="45% internal working ceiling" value={money(pro.workingCap)} provenance="calculated" />
