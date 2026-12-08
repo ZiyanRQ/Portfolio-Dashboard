@@ -12,7 +12,7 @@ Turns a dense investment proposal into an interactive system for portfolio const
 [![Recharts](https://img.shields.io/badge/Charts-Recharts-22B5BF)](https://recharts.org/)
 [![Vercel](https://img.shields.io/badge/Deployed-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
 
-### [Open the live dashboard →](https://portfolio-dashboard-lftga62ur-ziyanrq.vercel.app/)
+### [Open the live dashboard →](https://portfolio-dashboard-ziyanrq.vercel.app/)
 
 [Features](#what-it-does) · [Analytical approach](#being-honest-about-the-numbers) · [Architecture](#public-vs-authenticated) · [Run locally](#run-locally)
 
