@@ -151,7 +151,7 @@ export function FundProfile({ fund }: { fund: Fund }) {
         <Row label="Mid / small cap">
           {fund.midSmallPct === null ? <NA /> : <>{fmtRate(fund.midSmallPct, 0)} {fund.midSmallNote && <span className="text-xs text-slate-500">— {fund.midSmallNote}</span>}</>}
         </Row>
-        <Row label="AUM">{fund.aumCr === null ? <NA /> : `~₹${fund.aumCr} cr`}</Row>
+        <Row label="AUM">{fund.aumCr === null ? <NA /> : `~${money(fund.aumCr * 1e7)}`}</Row>
         <Row label="TER">
           <NA reason="Not disclosed per fund in the proposal" />
         </Row>

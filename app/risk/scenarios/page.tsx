@@ -160,7 +160,7 @@ export default function ScenariosPage() {
                   <AreaChart data={r.series} margin={{ top: 8, right: 16, bottom: 4, left: 8 }}>
                     <CartesianGrid stroke={CHART.grid} vertical={false} />
                     <XAxis dataKey="year" tick={{ fontSize: 11, fill: CHART.muted }} tickLine={false} axisLine={{ stroke: CHART.axis }} tickFormatter={(v) => `Y${v}`} />
-                    <YAxis tick={{ fontSize: 11, fill: CHART.muted }} tickLine={false} axisLine={false} width={64} tickFormatter={(v: number) => money(v, { digits: 1 })} domain={["auto", "auto"]} />
+                    <YAxis tick={{ fontSize: 11, fill: CHART.muted }} tickLine={false} axisLine={false} width={64} tickFormatter={(v: number) => money(v, { digits: 1, secondary: false })} domain={["auto", "auto"]} />
                     <Tooltip content={<ChartTip valueFormatter={(v) => money(v)} labelFormatter={(l) => `Year ${String(l)}`} />} />
                     {show !== "real" && <Area type="monotone" dataKey="nominal" name="Nominal" stroke={NOMINAL} strokeWidth={2} fill={NOMINAL} fillOpacity={0.1} dot={false} isAnimationActive={false} />}
                     {show !== "nominal" && <Area type="monotone" dataKey="real" name="Real" stroke={REAL} strokeWidth={2} fill={REAL} fillOpacity={0.1} dot={false} isAnimationActive={false} />}

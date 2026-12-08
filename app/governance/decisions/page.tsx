@@ -15,16 +15,20 @@ const CATEGORY_TONE: Record<string, Tone> = {
   "Dashboard-identified": "neutral",
 }
 
-const FINAL = [
+/** Printed proposal figures (§13.4), held in INR and shown in the display currency. */
+const BREAKEVEN_INR = 6.46e7
+const FALLBACK_INR = 2.91e7
+
+const finalRows = (money: (inr: number) => string) => [
   ["Recommended", "Move all capital to Direct-Growth plans; diversify into the Section 12 allocation; replace ABSL Liquid with ICICI Liquid; institute the §20 monitoring framework."],
-  ["Recommended — subject to confirmation", "Holding the portfolio 100% in mutual funds — conditional on qualifying base-tier assets ≥ ₹6.46 cr held elsewhere (B17 / O2). If unconfirmed, adopt the §13.4 base-split fallback (~₹2.91 cr into direct G-Secs and deposits)."],
+  ["Recommended — subject to confirmation", `Holding the portfolio 100% in mutual funds — conditional on qualifying base-tier assets ≥ ${money(BREAKEVEN_INR)} held elsewhere (B17 / O2). If unconfirmed, adopt the §13.4 base-split fallback (~${money(FALLBACK_INR)} into direct G-Secs and deposits).`],
   ["Optional — trustee decision", "The 5% Tata Ethical Sharia sleeve; and the Sharia standard (4% vs TASIS 2.5%)."],
   ["Not recommended (for now)", "Taurus, Quantum and The Wealth Company Ethical for a Sharia mandate until S1–S5 are closed; ICICI Gilt as a stable-sleeve holding (rate risk)."],
   ["Excluded by law / prudence", "Direct non-PSU shares (Gate 2); AA+ corporate / AT1 / infra debt; Basel III AT1 bonds; Regular plans; balanced-advantage / conservative-hybrid / multi-asset funds."],
 ]
 
 export default function DecisionsPage() {
-  const { state, setRecord } = useDashboard()
+  const { state, setRecord, money } = useDashboard()
   const statusOf = (id: string) => state.decisions[id]?.status ?? "Pending"
   const counts = DECISION_STATUSES.map((s) => ({ s, n: TRUSTEE_DECISIONS.filter((d) => statusOf(d.id) === s).length }))
 
@@ -101,7 +105,7 @@ export default function DecisionsPage() {
             </tr>
           </thead>
           <tbody>
-            {FINAL.map(([k, v]) => (
+            {finalRows(money).map(([k, v]) => (
               <tr key={k}>
                 <Td className="w-64 align-top font-semibold whitespace-normal text-slate-900">{k}</Td>
                 <Td className="whitespace-normal text-slate-700">{v}</Td>
@@ -114,7 +118,7 @@ export default function DecisionsPage() {
           all-Regular, all-equity position. Adopt the Core Growth 70/30 in Direct plans, keep both incumbents in trimmed form, add
           a researched income and liquidity sleeve, and decide the Sharia preference explicitly at its stated price. The one
           number to confirm before implementation is B17 — it decides whether the portfolio may stay wholly in funds or must place
-          ~₹2.91 cr in direct government securities and deposits. Either way the destination is compliant, more diversified,
+          ~{money(FALLBACK_INR)} in direct government securities and deposits. Either way the destination is compliant, more diversified,
           cheaper to run and more liquid.
         </p>
       </Panel>

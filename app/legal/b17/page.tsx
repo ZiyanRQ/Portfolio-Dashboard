@@ -217,7 +217,7 @@ export default function B17Page() {
 
       <Callout tone="red" title="This is an assumption requiring confirmation">
         B17 is currently <strong>{b17Status.toLowerCase()}</strong>. If qualifying base-tier assets of at least{" "}
-        {money(pro.breakeven)} cannot be confirmed, the portfolio must itself hold base-tier instruments: at X = ₹0 that means
+        {money(pro.breakeven)} cannot be confirmed, the portfolio must itself hold base-tier instruments: at X = {money(0)} that means
         placing {money(compliance(c619Pro, PORTFOLIO_VALUE, 0, a).migration)} in a direct G-Sec/SDL ladder and scheduled-bank
         FD ladder (the compliance fallback, §13.4).
       </Callout>

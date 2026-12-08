@@ -111,7 +111,7 @@ export default function CostsPage() {
                       tickLine={false}
                       axisLine={false}
                       width={64}
-                      tickFormatter={(v: number) => money(v, { digits: 1 })}
+                      tickFormatter={(v: number) => money(v, { digits: 1, secondary: false })}
                     />
                     <Tooltip content={<ChartTip valueFormatter={(v) => money(v)} labelFormatter={(l) => `Year ${String(l)}`} />} />
                     <Line type="monotone" dataKey="simple" name="Simple saving" stroke={SIMPLE} strokeWidth={2} dot={false} />

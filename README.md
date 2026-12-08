@@ -56,7 +56,7 @@ The dashboard is built around one principle: **a number should say where it came
 
 ## The portfolio problem
 
-The source portfolio is approximately **₹5.29 crore** and is almost entirely invested in two equity mutual funds:
+The source portfolio is approximately **£439k (₹5.29 crore)** and is almost entirely invested in two equity mutual funds:
 
 - about 51% in SBI Large & Midcap;
 - about 49% in Aditya Birla Sun Life Flexi Cap; and
@@ -215,7 +215,7 @@ The project combines portfolio construction, holdings-based risk attribution, sc
 
 The dashboard accompanies an **Investment & Portfolio Restructuring Proposal (September 2026)**. Its source material includes the portfolio statement, fund disclosures, legal and investable-universe research, candidate-fund research, primary regulatory material and an explicit assumption register.
 
-Portfolio values are tied to the source statement date rather than live prices. Currency conversion is a presentation feature and does not change the underlying values.
+Portfolio values are tied to the source statement date rather than live prices. Figures are shown in pounds by default, with the rupee value in brackets; the dashboard can also display INR or USD. Currency conversion is a presentation feature and does not change the underlying INR values. Pound figures in this README use £1 = ₹120.41, the ECB reference rate of 7 December 2026.
 
 ## Disclaimer
 

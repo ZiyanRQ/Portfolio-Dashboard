@@ -271,6 +271,10 @@ export function Kpi({
           : tone === "blue"
             ? "bg-[#2a78d6]"
             : null
+  // "£439.1k (₹5.29 cr)": show the bracketed rupee figure as a small secondary line.
+  const split = typeof value === "string" ? value.match(/^(.*\S) (\([^()]*₹[^()]*\))(.*)$/) : null
+  const main = split ? `${split[1]}${split[3]}` : value
+  const bracket = split ? split[2] : null
   const body = (
     <div
       className={cn(
@@ -294,8 +298,9 @@ export function Kpi({
             size === "lg" ? "text-[52px]" : "text-[30px]"
           )}
         >
-          {value}
+          {main}
         </span>
+        {bracket && <span className="text-sm text-slate-400 tabular-nums">{bracket}</span>}
         {delta && <span className="text-sm">{delta}</span>}
       </div>
       {(sub || provenance) && (

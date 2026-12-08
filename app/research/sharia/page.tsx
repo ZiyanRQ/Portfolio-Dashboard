@@ -208,7 +208,7 @@ export default function ShariaPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Callout tone="amber" title="Reconciliation note R2 — opportunity cost">
           The proposal prices the 5% sleeve at “~2 pp ≈ ₹1.5 L a year” and a fully Sharia corpus at “up to ~₹25 L”. On the
-          stated inputs, 2 pp × 5% × ₹5.29 cr = {money(PORTFOLIO_VALUE * 0.05 * 0.02)}. The printed ₹1.5 L implies ~
+          stated inputs, 2 pp × 5% × {money(PORTFOLIO_VALUE)} = {money(PORTFOLIO_VALUE * 0.05 * 0.02)}. The printed ₹1.5 L implies ~
           {((PDF_FIGURES.shariaCostPerYear / (PORTFOLIO_VALUE * 0.05)) * 100).toFixed(1)} pp, and ₹25 L on the whole corpus
           implies ~{((PDF_FIGURES.fullShariaCostPerYear / PORTFOLIO_VALUE) * 100).toFixed(1)} pp. The simulator uses the
           shortfall input above; confirm the intended figure.

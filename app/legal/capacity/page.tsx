@@ -146,7 +146,7 @@ export default function CapacityPage() {
 
       <Callout tone="amber" title="45% is a management buffer; 50% is the legal ceiling">
         Above {a.workingCeiling}% the policy requires rebalancing back toward target; above {a.legalCeiling}% a breach must be
-        remediated without delay (§21). Amber starts {a.amberBand} pp below the working ceiling. On the ₹5.29 cr denominator
+        remediated without delay (§21). Amber starts {a.amberBand} pp below the working ceiling. On the {money(PORTFOLIO_VALUE)} denominator
         alone the 50% ceiling is {money(PORTFOLIO_VALUE * 0.5)} and the 45% working ceiling {money(PORTFOLIO_VALUE * 0.45)}.
       </Callout>
     </>

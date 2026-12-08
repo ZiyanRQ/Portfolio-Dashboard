@@ -411,7 +411,7 @@ export default function OverviewPage() {
             />
             <UsageBar
               label="Base-tier assets entered (B17)"
-              value={money(state.b17)}
+              value={money(state.b17, { secondary: false })}
               limit={money(breakeven)}
               fraction={breakeven > 0 ? state.b17 / breakeven : 1}
               tone={b17Met ? "green" : "blue"}

@@ -62,6 +62,8 @@ export interface RecordsState {
  */
 export interface DashboardState extends Omit<SharedRecords, "version" | "updatedAt" | "updatedBy"> {
   currency: Currency
+  /** Bumped when the default display currency changes, so saved browsers pick up the new default once. */
+  currencyDefault: number
   fxMode: "live" | "fixed"
   fixedRates: RateSet
   liveRates: (RateSet & { fetchedAt: string }) | null
@@ -82,8 +84,12 @@ export interface DashboardState extends Omit<SharedRecords, "version" | "updated
 
 export const PLACEHOLDER_FX_SOURCE = "Indicative placeholder — not a market rate"
 
+/** Pounds are the default display currency; rupees are shown in brackets. */
+const CURRENCY_DEFAULT_VERSION = 2
+
 export const DEFAULT_STATE: DashboardState = {
-  currency: "INR",
+  currency: "GBP",
+  currencyDefault: CURRENCY_DEFAULT_VERSION,
   fxMode: "fixed",
   fixedRates: { GBP: 118, USD: 88, asOf: null, source: PLACEHOLDER_FX_SOURCE },
   liveRates: null,
@@ -178,6 +184,9 @@ function reducer(state: DashboardState, action: Action): DashboardState {
         fees: { ...state.fees, ...s.fees },
         scenario: { ...state.scenario, ...s.scenario },
         fixedRates: { ...state.fixedRates, ...s.fixedRates },
+        ...(s.currencyDefault === CURRENCY_DEFAULT_VERSION
+          ? {}
+          : { currency: DEFAULT_STATE.currency, currencyDefault: CURRENCY_DEFAULT_VERSION }),
       }
     }
     case "set":

@@ -1,8 +1,8 @@
 export type Currency = "INR" | "GBP" | "USD"
 
 export const CURRENCIES: { code: Currency; symbol: string; label: string }[] = [
-  { code: "INR", symbol: "₹", label: "INR ₹" },
   { code: "GBP", symbol: "£", label: "GBP £" },
+  { code: "INR", symbol: "₹", label: "INR ₹" },
   { code: "USD", symbol: "$", label: "USD $" },
 ]
 
@@ -18,6 +18,8 @@ export interface MoneyOptions {
   /** Always show a sign (+ / −). */
   sign?: boolean
   digits?: number
+  /** Append the rupee value in brackets when displaying GBP / USD. Default true. */
+  secondary?: boolean
 }
 
 const MINUS = "−"
@@ -30,9 +32,14 @@ export function formatMoney(
   inr: number,
   currency: Currency,
   rates: FxRates,
-  { compact = true, sign = false, digits }: MoneyOptions = {}
+  { compact = true, sign = false, digits, secondary = true }: MoneyOptions = {}
 ): string {
   if (!Number.isFinite(inr)) return "—"
+  if (currency !== "INR" && secondary) {
+    const main = formatMoney(inr, currency, rates, { compact, sign, digits, secondary: false })
+    const inrPart = formatMoney(inr, "INR", rates, { compact, sign, secondary: false })
+    return `${main} (${inrPart})`
+  }
   const value = convert(inr, currency, rates)
   const abs = Math.abs(value)
   const symbol = currency === "INR" ? "₹" : currency === "GBP" ? "£" : "$"

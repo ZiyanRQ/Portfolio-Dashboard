@@ -121,7 +121,7 @@ export default function CurrentPortfolioPage() {
         <p className="mt-3 text-xs text-slate-500">
           * Alpha uses the research-file fund alphas although the present holdings are Regular plans, so it overstates
           current net alpha by the Regular-vs-Direct fee drag; shown only as a like-for-like proxy. ABSL Liquid alpha/beta
-          are not disclosed and contribute zero. Per-fund gains sum to ₹1,21,15,529 (₹1 rounding in the statement).
+          are not disclosed and contribute zero. Per-fund gains sum to {money(12115529, { compact: false })} (₹1 rounding in the statement).
         </p>
       </Panel>
 
