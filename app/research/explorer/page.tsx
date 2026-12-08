@@ -30,7 +30,7 @@ const COMPONENT_SHORT: Record<ComponentKey, string> = {
 }
 
 /** Rupees per pound used for static AUM figures in this view. */
-const GBP_RATE = 120
+const GBP_RATE = 110
 
 type AxisKey = "score" | "risk" | "alpha" | "beta" | "duration" | "foreign" | "midSmall" | "aum"
 const AXES: Record<AxisKey, { label: string; get: (f: Fund) => number | null; fmt: (v: number) => string }> = {
@@ -239,7 +239,7 @@ export default function ExplorerPage() {
         </div>
         <p className="mt-3 text-xs text-slate-500">
           {funds.length} of {RESEARCH_UNIVERSE.length} funds shown. TER is not disclosed per fund in the proposal (so “Disclosed
-          TER only” returns none), and AUM is disclosed only for Taurus Ethical (~£33m) — funds without data are excluded
+          TER only” returns none), and AUM is disclosed only for Taurus Ethical (~£37m) — funds without data are excluded
           when those filters are set. Risk band is derived from category, not the SEBI riskometer.
         </p>
       </Panel>

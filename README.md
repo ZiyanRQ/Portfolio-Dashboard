@@ -56,7 +56,7 @@ The dashboard is built around one principle: **a number should say where it came
 
 ## The portfolio problem
 
-The source portfolio is approximately **£439k (₹5.29 crore)** and is almost entirely invested in two equity mutual funds:
+The source portfolio is approximately **£480k** and is almost entirely invested in two equity mutual funds:
 
 - about 51% in SBI Large & Midcap;
 - about 49% in Aditya Birla Sun Life Flexi Cap; and

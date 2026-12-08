@@ -259,7 +259,7 @@ export const FUNDS: Fund[] = [
     shariaStatus: "conventional",
     monitoring: "Monitor the ~50% mid/small sleeve; stage the trim across tranches (s.11(1A) timing).",
     rationale:
-      "Retain on record; trim hard for concentration control. Trimming crystallises the ~£95k gain.",
+      "Retain on record; trim hard for concentration control. Trimming crystallises the ~£104k gain.",
     flags: ["~50% mid/small", "Large embedded gain", "Held in Regular plan today"],
     source: "§6, §8, §10, §14.2, §18",
   },
@@ -739,7 +739,7 @@ export const FUNDS: Fund[] = [
     shariaStatus: "unverified",
     shariaNote: "No named binding Shariah supervisor (S1); cited non-interest current-account wording absent from current SID (S2).",
     monitoring: "Add only as a small secondary once S1/S2 are closed (O5, O7).",
-    rationale: "Genuinely interest-free and benchmark-beating, but tiny AUM (~£33m) and ~55% mid/small.",
+    rationale: "Genuinely interest-free and benchmark-beating, but tiny AUM (~£37m) and ~55% mid/small.",
     flags: ["S1 supervisor", "S2 evidence", "Small AUM"],
     source: "§11, §22, §23",
   },

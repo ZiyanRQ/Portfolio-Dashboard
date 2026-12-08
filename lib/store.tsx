@@ -83,6 +83,8 @@ export interface DashboardState extends Omit<SharedRecords, "version" | "updated
 }
 
 export const PLACEHOLDER_FX_SOURCE = "Indicative placeholder — not a market rate"
+/** Fixed presentation rate: ₹110 per £ puts the ₹5.29 cr portfolio at ~£480k, as in the trustee pack and CV. */
+export const PRESENTATION_FX_SOURCE = "Presentation rate (₹5.29 cr ≈ £480k)"
 
 /** Pounds are the display currency; rupees are no longer shown. */
 const CURRENCY_DEFAULT_VERSION = 3
@@ -91,7 +93,7 @@ export const DEFAULT_STATE: DashboardState = {
   currency: "GBP",
   currencyDefault: CURRENCY_DEFAULT_VERSION,
   fxMode: "fixed",
-  fixedRates: { GBP: 118, USD: 88, asOf: null, source: PLACEHOLDER_FX_SOURCE },
+  fixedRates: { GBP: 110, USD: 88, asOf: null, source: PRESENTATION_FX_SOURCE },
   liveRates: null,
   fxStatus: "idle",
   portfolioView: "proposed",
@@ -186,7 +188,7 @@ function reducer(state: DashboardState, action: Action): DashboardState {
         fixedRates: { ...state.fixedRates, ...s.fixedRates },
         ...(s.currencyDefault === CURRENCY_DEFAULT_VERSION && s.currency !== "INR"
           ? {}
-          : { currency: DEFAULT_STATE.currency, currencyDefault: CURRENCY_DEFAULT_VERSION }),
+          : { currency: DEFAULT_STATE.currency, currencyDefault: CURRENCY_DEFAULT_VERSION, fixedRates: DEFAULT_STATE.fixedRates }),
       }
     }
     case "set":

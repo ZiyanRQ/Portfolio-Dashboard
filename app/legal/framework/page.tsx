@@ -31,7 +31,7 @@ const REGIONS = [
       "Direct G-Secs, T-Bills, SDLs",
       "Scheduled-bank deposits",
       "Government-guaranteed securities",
-      "PSU shares, market cap ≥ ~£417m",
+      "PSU shares, market cap ≥ ~£455m",
     ],
   },
   {
@@ -249,7 +249,7 @@ export default function FrameworkPage() {
                 <tr><Td>Equity mutual funds (≥65% Indian-listed)</Td><Td className="text-xs">clause (h)</Td><Td className="text-xs">17C(i)</Td></tr>
                 <tr><Td>Nifty 50 / Sensex 30 index funds & ETFs</Td><Td className="text-xs">clause (i)</Td><Td className="text-xs">17C(i)</Td></tr>
                 <tr><Td>PSU bonds (O3 open)</Td><Td className="text-xs">clause (g) / public sec.</Td><Td className="text-xs">s.11(5)(vii)</Td></tr>
-                <tr><Td>PSU shares (mcap ≥ ~£417m)</Td><Td className="text-xs">clause (g)</Td><Td className="text-xs">s.11(5)(vii)</Td></tr>
+                <tr><Td>PSU shares (mcap ≥ ~£455m)</Td><Td className="text-xs">clause (g)</Td><Td className="text-xs">s.11(5)(vii)</Td></tr>
               </tbody>
             </TableWrap>
           </div>
