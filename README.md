@@ -20,7 +20,7 @@ Turns a dense investment proposal into an interactive system for portfolio const
 
 </div>
 
-![Trust Portfolio Analytics overview](assets/overview.png)
+![Trust Portfolio Analytics overview](assets/overview-gbp.png)
 
 <p align="center"><sub>The trustee overview brings the recommendation, key dependency, portfolio changes and compliance fallback into one decision screen.</sub></p>
 
@@ -45,12 +45,12 @@ The dashboard is built around one principle: **a number should say where it came
 
 <table>
 <tr>
-<td width="50%"><img src="assets/current-portfolio.png" alt="Current portfolio screen"><br><sub><b>Current portfolio</b> — holdings, gains, concentration, beta and alpha contribution.</sub></td>
-<td width="50%"><img src="assets/risk-metrics.png" alt="Risk metrics screen"><br><sub><b>Risk & performance</b> — current, proposed and compliance-fallback portfolios compared on a consistent basis.</sub></td>
+<td width="50%"><img src="assets/current-portfolio-gbp.png" alt="Current portfolio screen"><br><sub><b>Current portfolio</b> — holdings, gains, concentration, beta and alpha contribution.</sub></td>
+<td width="50%"><img src="assets/risk-metrics-gbp.png" alt="Risk metrics screen"><br><sub><b>Risk & performance</b> — current, proposed and compliance-fallback portfolios compared on a consistent basis.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="assets/legal-compliance.png" alt="Legal and compliance screen"><br><sub><b>Legal & compliance</b> — the two-gate framework, instrument eligibility, Circular 619 capacity and B17 simulator.</sub></td>
-<td width="50%"><img src="assets/overview.png" alt="Trustee overview screen"><br><sub><b>Trustee overview</b> — what changes, what improves and what must be confirmed before implementation.</sub></td>
+<td width="50%"><img src="assets/legal-compliance-gbp.png" alt="Legal and compliance screen"><br><sub><b>Legal & compliance</b> — the two-gate framework, instrument eligibility, Circular 619 capacity and B17 simulator.</sub></td>
+<td width="50%"><img src="assets/overview-gbp.png" alt="Trustee overview screen"><br><sub><b>Trustee overview</b> — what changes, what improves and what must be confirmed before implementation.</sub></td>
 </tr>
 </table>
 
