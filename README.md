@@ -215,7 +215,7 @@ The project combines portfolio construction, holdings-based risk attribution, sc
 
 The dashboard accompanies an **Investment & Portfolio Restructuring Proposal (September 2026)**. Its source material includes the portfolio statement, fund disclosures, legal and investable-universe research, candidate-fund research, primary regulatory material and an explicit assumption register.
 
-Portfolio values are tied to the source statement date rather than live prices. Figures are shown in pounds by default, with the rupee value in brackets; the dashboard can also display INR or USD. Currency conversion is a presentation feature and does not change the underlying INR values. Pound figures in this README use £1 = ₹120.41, the ECB reference rate of 7 December 2026.
+Portfolio values are tied to the source statement date rather than live prices. Figures are held in rupees and shown in pounds; the dashboard can also display USD. Currency conversion is a presentation feature and does not change the underlying INR values. Pound figures in this README use £1 = ₹120.41, the ECB reference rate of 7 December 2026.
 
 ## Disclaimer
 

@@ -441,7 +441,7 @@ export default function OverviewPage() {
           <Kpi label="Proposed equity-sleeve beta" value={`~${pro.equitySleeveBeta === null ? "—" : fmtNum(pro.equitySleeveBeta)}`} sub="Portfolio beta ÷ equity weight" provenance="estimated" href="/risk/attribution" />
           <Kpi label="Alpha-attribution proxy" value={fmtPP(pro.alphaProxy)} sub={`Current ${fmtPP(cur.alphaProxy)}* (before Regular-plan fees)`} provenance="estimated" href="/risk/attribution" />
           <Kpi label="Current largest holding" value={fmtPct(cur.largest?.weight ?? 0)} sub={cur.largest?.fund.shortName} provenance="measured" tone="red" href="/risk/concentration" />
-          <Kpi label="Annual saving, Regular → Direct" value={money(feeSaving)} sub={`At ${a.regularPremium}% TER differential (PDF prints ₹6–7 L — see R1)`} provenance="assumption" href="/portfolio/costs" />
+          <Kpi label="Annual saving, Regular → Direct" value={money(feeSaving)} sub={`At ${a.regularPremium}% TER differential (PDF prints ~${money(6e5)}–${money(7e5)}, see R1)`} provenance="assumption" href="/portfolio/costs" />
           <Kpi
             label="Circular 619 compliance"
             value={comp.current.tone === "red" ? "Current: breach" : comp.current.tone === "amber" ? "Current: near limit" : "Current: compliant"}

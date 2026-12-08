@@ -148,8 +148,8 @@ export default function CostsPage() {
           </Panel>
 
           <Callout tone="amber" title="Reconciliation note R1">
-            The proposal prints “~0.8–1.0% p.a. avoidable ≈ ₹6–7 lakh a year”. Applied to the ₹5.29 cr portfolio, 0.8–1.0%
-            is <strong>{money(PORTFOLIO_VALUE * 0.008)} – {money(PORTFOLIO_VALUE * 0.01)}</strong> a year. The rupee figure
+            The proposal prints “~0.8–1.0% p.a. avoidable ≈ {money(6e5)}–{money(7e5)} a year”. Applied to the {money(PORTFOLIO_VALUE)} portfolio, 0.8–1.0%
+            is <strong>{money(PORTFOLIO_VALUE * 0.008)} – {money(PORTFOLIO_VALUE * 0.01)}</strong> a year. The printed figure
             is not reproduced by the stated rate; this calculator uses the rate. The previous adviser&apos;s cost estimate
             (source of the figure) should be checked (B16).
           </Callout>

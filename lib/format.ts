@@ -1,8 +1,8 @@
 export type Currency = "INR" | "GBP" | "USD"
 
+/** Display currencies offered in the header switcher. Figures are held in INR but shown in pounds. */
 export const CURRENCIES: { code: Currency; symbol: string; label: string }[] = [
   { code: "GBP", symbol: "£", label: "GBP £" },
-  { code: "INR", symbol: "₹", label: "INR ₹" },
   { code: "USD", symbol: "$", label: "USD $" },
 ]
 
@@ -18,7 +18,7 @@ export interface MoneyOptions {
   /** Always show a sign (+ / −). */
   sign?: boolean
   digits?: number
-  /** Append the rupee value in brackets when displaying GBP / USD. Default true. */
+  /** Append the rupee value in brackets when displaying GBP / USD. Default false. */
   secondary?: boolean
 }
 
@@ -32,7 +32,7 @@ export function formatMoney(
   inr: number,
   currency: Currency,
   rates: FxRates,
-  { compact = true, sign = false, digits, secondary = true }: MoneyOptions = {}
+  { compact = true, sign = false, digits, secondary = false }: MoneyOptions = {}
 ): string {
   if (!Number.isFinite(inr)) return "—"
   if (currency !== "INR" && secondary) {

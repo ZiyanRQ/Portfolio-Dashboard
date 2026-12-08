@@ -78,7 +78,7 @@ export default function ShariaPage() {
               step={0.1}
               onChange={(v) => setAssumption("shariaShortfall", v)}
               format={(v) => `${v.toFixed(1)} pp`}
-              hint="PDF §11: ~2 pp. Its printed rupee figures imply 4.7–5.7 pp (see note)."
+              hint="PDF §11: ~2 pp. Its printed figures imply 4.7–5.7 pp (see note)."
             />
             <p className="text-[11px] leading-snug text-slate-500">
               Preference presets are dashboard conventions: Modest = the proposal&apos;s 5%; Material = 20%, the single-fund
@@ -207,9 +207,9 @@ export default function ShariaPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Callout tone="amber" title="Reconciliation note R2 — opportunity cost">
-          The proposal prices the 5% sleeve at “~2 pp ≈ ₹1.5 L a year” and a fully Sharia corpus at “up to ~₹25 L”. On the
-          stated inputs, 2 pp × 5% × {money(PORTFOLIO_VALUE)} = {money(PORTFOLIO_VALUE * 0.05 * 0.02)}. The printed ₹1.5 L implies ~
-          {((PDF_FIGURES.shariaCostPerYear / (PORTFOLIO_VALUE * 0.05)) * 100).toFixed(1)} pp, and ₹25 L on the whole corpus
+          The proposal prices the 5% sleeve at “~2 pp ≈ {money(1.5e5)} a year” and a fully Sharia corpus at “up to ~{money(25e5)}”. On the
+          stated inputs, 2 pp × 5% × {money(PORTFOLIO_VALUE)} = {money(PORTFOLIO_VALUE * 0.05 * 0.02)}. The printed {money(1.5e5)} implies ~
+          {((PDF_FIGURES.shariaCostPerYear / (PORTFOLIO_VALUE * 0.05)) * 100).toFixed(1)} pp, and {money(25e5)} on the whole corpus
           implies ~{((PDF_FIGURES.fullShariaCostPerYear / PORTFOLIO_VALUE) * 100).toFixed(1)} pp. The simulator uses the
           shortfall input above; confirm the intended figure.
         </Callout>

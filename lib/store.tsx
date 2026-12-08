@@ -84,8 +84,8 @@ export interface DashboardState extends Omit<SharedRecords, "version" | "updated
 
 export const PLACEHOLDER_FX_SOURCE = "Indicative placeholder — not a market rate"
 
-/** Pounds are the default display currency; rupees are shown in brackets. */
-const CURRENCY_DEFAULT_VERSION = 2
+/** Pounds are the display currency; rupees are no longer shown. */
+const CURRENCY_DEFAULT_VERSION = 3
 
 export const DEFAULT_STATE: DashboardState = {
   currency: "GBP",
@@ -184,7 +184,7 @@ function reducer(state: DashboardState, action: Action): DashboardState {
         fees: { ...state.fees, ...s.fees },
         scenario: { ...state.scenario, ...s.scenario },
         fixedRates: { ...state.fixedRates, ...s.fixedRates },
-        ...(s.currencyDefault === CURRENCY_DEFAULT_VERSION
+        ...(s.currencyDefault === CURRENCY_DEFAULT_VERSION && s.currency !== "INR"
           ? {}
           : { currency: DEFAULT_STATE.currency, currencyDefault: CURRENCY_DEFAULT_VERSION }),
       }

@@ -29,6 +29,9 @@ const COMPONENT_SHORT: Record<ComponentKey, string> = {
   shariaCompatibility: "Sharia",
 }
 
+/** Rupees per pound used for static AUM figures in this view. */
+const GBP_RATE = 120
+
 type AxisKey = "score" | "risk" | "alpha" | "beta" | "duration" | "foreign" | "midSmall" | "aum"
 const AXES: Record<AxisKey, { label: string; get: (f: Fund) => number | null; fmt: (v: number) => string }> = {
   score: { label: "Phase 3 overall score", get: (f) => f.phase3Score, fmt: (v) => v.toFixed(1) },
@@ -38,7 +41,7 @@ const AXES: Record<AxisKey, { label: string; get: (f: Fund) => number | null; fm
   duration: { label: "Duration (yrs)", get: (f) => f.duration, fmt: (v) => fmtNum(v, 1) },
   foreign: { label: "Foreign exposure (%)", get: (f) => f.foreignPct, fmt: (v) => `${v}%` },
   midSmall: { label: "Mid + small cap (%)", get: (f) => f.midSmallPct, fmt: (v) => `${v}%` },
-  aum: { label: "AUM (₹ cr)", get: (f) => f.aumCr, fmt: (v) => `₹${v} cr` },
+  aum: { label: "AUM (£m)", get: (f) => (f.aumCr === null ? null : (f.aumCr * 1e7) / GBP_RATE / 1e6), fmt: (v) => `£${v.toFixed(v < 10 ? 1 : 0)}m` },
 }
 
 type Preset = "risk-score" | "beta-alpha" | "return-vol" | "custom"
@@ -103,7 +106,7 @@ export default function ExplorerPage() {
         if (minScore > 0 && (f.phase3Score === null || f.phase3Score < minScore)) return false
         if (risk !== "all" && riskBand(f) !== risk) return false
         if (ter === "disclosed") return false // TER is not disclosed per fund in the proposal
-        if (minAum > 0 && (f.aumCr === null || f.aumCr < minAum)) return false
+        if (minAum > 0 && (f.aumCr === null || (f.aumCr * 1e7) / GBP_RATE / 1e6 < minAum)) return false
         if (legal === "10" && f.components.legalCompliance !== 10) return false
         if (sharia === "screened" && !isShariaScreened(f)) return false
         if (sharia === "conventional" && f.shariaStatus !== "conventional") return false
@@ -215,7 +218,7 @@ export default function ExplorerPage() {
           <RangeField label="Minimum P3 score" value={minScore} min={0} max={10} step={0.1} onChange={setMinScore} format={(v) => (v === 0 ? "Any" : v.toFixed(1))} />
           <SelectField label="Risk band" value={risk} onChange={setRisk} options={[{ value: "all", label: "All" }, ...Object.keys(RISK_ORD).map((r) => ({ value: r, label: r }))]} />
           <SelectField label="TER" value={ter} onChange={setTer} options={[{ value: "any", label: "Any" }, { value: "disclosed", label: "Disclosed TER only" }]} />
-          <NumberField label="Minimum AUM" value={minAum || null} placeholder="Any" onChange={(v) => setMinAum(Math.max(0, v))} suffix="₹ cr" />
+          <NumberField label="Minimum AUM" value={minAum || null} placeholder="Any" onChange={(v) => setMinAum(Math.max(0, v))} suffix="£m" />
           <SelectField label="Legal compliance" value={legal} onChange={setLegal} options={[{ value: "all", label: "All" }, { value: "10", label: "Scores 10 (both gates)" }]} />
           <SelectField label="Sharia status" value={sharia} onChange={setSharia} options={[{ value: "all", label: "All" }, { value: "screened", label: "Shariah-screened" }, { value: "not-certified", label: "Ethical, not certified" }, { value: "conventional", label: "Conventional" }]} />
           <div className="space-y-1">
@@ -236,7 +239,7 @@ export default function ExplorerPage() {
         </div>
         <p className="mt-3 text-xs text-slate-500">
           {funds.length} of {RESEARCH_UNIVERSE.length} funds shown. TER is not disclosed per fund in the proposal (so “Disclosed
-          TER only” returns none), and AUM is disclosed only for Taurus Ethical (~₹402 cr) — funds without data are excluded
+          TER only” returns none), and AUM is disclosed only for Taurus Ethical (~£33m) — funds without data are excluded
           when those filters are set. Risk band is derived from category, not the SEBI riskometer.
         </p>
       </Panel>
