@@ -8,7 +8,7 @@ import { convert, fmtRate } from "@/lib/format"
 import { useDashboard } from "@/lib/store"
 import { ChartFrame, ChartTip } from "@/components/dashboard/charts"
 import { Button } from "@/components/ui/button"
-import { Callout, Kpi, PageHeader, Panel, RangeField, Swatch, TableWrap, Td, Th } from "@/components/dashboard/ui"
+import { Callout, Kpi, KpiStrip, PageHeader, Panel, RangeField, Swatch, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
 const SIMPLE = "#2a78d6"
 const COMPOUND = "#eb6834"
@@ -80,12 +80,12 @@ export default function CostsPage() {
         </Panel>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          <KpiStrip className="grid-cols-2 xl:grid-cols-4">
             <Kpi label="Annual saving" value={money(annual)} sub={`${fmtRate(f.diff, 2)} × ${money(value)}`} provenance="assumption" tone="green" />
             <Kpi label="5-year saving" value={money(annual * 5)} sub="Simple, uncompounded" provenance="assumption" />
             <Kpi label="10-year saving" value={money(annual * 10)} sub="Simple, uncompounded" provenance="assumption" />
             <Kpi label={`Compounded opportunity cost, ${f.years} yrs`} value={money(compounded(f.years))} sub={`At ${gross.toFixed(2)}% gross`} provenance="assumption" tone="green" />
-          </div>
+          </KpiStrip>
 
           <Panel
             title="Cumulative cost of staying in Regular plans"

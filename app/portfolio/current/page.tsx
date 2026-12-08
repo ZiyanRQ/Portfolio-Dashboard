@@ -9,7 +9,7 @@ import { useDashboard } from "@/lib/store"
 import { HBars, StackBar, Waterfall } from "@/components/dashboard/charts"
 import { classSegments, clauseLabel, FundButton } from "@/components/dashboard/common"
 import { fundAction } from "@/components/dashboard/fund-sheet"
-import { Kpi, NA, PageHeader, Panel, Provenance, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
+import { Kpi, KpiStrip, NA, PageHeader, Panel, Provenance, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
 const DIAGNOSIS = [
   ["Concentration", "Two equity funds are 99.6% of the book; effective number of funds ≈ 2. Largest single holding 51.0%."],
@@ -37,14 +37,14 @@ export default function CurrentPortfolioPage() {
         description={`Reconstructed from ${identity.statementSource} dated ${SOCIETY.statementDate}. All holdings are Regular-Growth. ${identity.relatedEntity} is a separate legal entity and is excluded (B12).`}
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+      <KpiStrip className="grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
         <Kpi label="Market value" value={money(m.value)} provenance="measured" />
         <Kpi label="Unrealised gain (equity)" value={money(REPORTED_UNREALISED_GAIN, { sign: true })} sub={`+${REPORTED_UNREALISED_GAIN_PCT}% on the equity book`} provenance="measured" />
         <Kpi label="Equity / liquidity" value={`${fmtPct(m.equity)} / ${fmtPct(m.liquidity)}`} provenance="measured" tone="red" />
         <Kpi label="Portfolio beta" value={`~${fmtNum(m.beta)}`} sub="Σ weight × fund beta" provenance="estimated" />
         <Kpi label="Alpha proxy" value={`${fmtPP(m.alphaProxy)}*`} sub="Before Regular-plan fee drag" provenance="estimated" />
         <Kpi label="HHI / effective N" value={`${Math.round(m.hhi)} / ${fmtNum(m.effectiveN, 1)}`} sub="Concentration" provenance="calculated" tone="red" />
-      </div>
+      </KpiStrip>
 
       <Panel title="Holdings" description="Click a fund to open its profile — performance, risk, role, legal classification and proposed action.">
         <TableWrap>

@@ -377,3 +377,107 @@ export function Meter({ value, className, color = "#2a78d6" }: { value: number; 
     </div>
   )
 }
+
+// ─── Soft vertical bars ───────────────────────────────────────────────────
+
+export interface SoftBar {
+  key: string
+  label: string
+  value: number
+  display: string
+  detail?: React.ReactNode
+  onClick?: () => void
+}
+
+/**
+ * Rounded vertical bars on a pale track. The track height marks a reference
+ * level (e.g. a policy limit); one bar is highlighted with a tooltip card.
+ */
+export function SoftBars({
+  bars,
+  track,
+  trackLabel,
+  height = 280,
+  className,
+}: {
+  bars: SoftBar[]
+  /** Reference value the pale track rises to. */
+  track: number
+  trackLabel?: string
+  height?: number
+  className?: string
+}) {
+  const largest = bars.reduce((best, b, i) => (b.value > bars[best].value ? i : best), 0)
+  const [active, setActive] = React.useState<number | null>(null)
+  const shown = active ?? largest
+  const scale = Math.max(track, ...bars.map((b) => b.value), 1e-9) * 1.18
+  return (
+    <div className={cn("space-y-3", className)}>
+      <div className="relative flex items-end gap-2.5 sm:gap-3.5" style={{ height }} onMouseLeave={() => setActive(null)}>
+        {trackLabel && (
+          <div
+            className="pointer-events-none absolute inset-x-0 border-t border-dashed border-slate-200"
+            style={{ bottom: `${(track / scale) * 100}%` }}
+          >
+            <span className="absolute -top-5 right-0 text-[11px] text-slate-400">{trackLabel}</span>
+          </div>
+        )}
+        {bars.map((b, i) => {
+          const on = i === shown
+          const fill = (b.value / scale) * 100
+          const Bar = b.onClick ? "button" : "div"
+          return (
+            <Bar
+              key={b.key}
+              type={b.onClick ? "button" : undefined}
+              onClick={b.onClick}
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              aria-label={`${b.label}: ${b.display}`}
+              className="relative h-full min-w-0 flex-1 focus-visible:outline-none"
+            >
+              <div
+                className="absolute inset-x-0 bottom-0 rounded-[18px] bg-gradient-to-b from-[#eef4fb] to-[#e3edf8]"
+                style={{ height: `${(track / scale) * 100}%` }}
+              />
+              <div
+                className={cn(
+                  "absolute inset-x-0 bottom-0 rounded-[18px] transition-[height,background-color] duration-300",
+                  on ? "bg-[#2a78d6]" : "bg-[#bcd6ee]"
+                )}
+                style={{ height: `${Math.max(fill, 1.5)}%` }}
+              />
+              {on && (
+                <div
+                  className={cn(
+                    "pointer-events-none absolute z-10 w-max rounded-xl",
+                    i === 0 ? "left-0" : i === bars.length - 1 ? "right-0" : "left-1/2 -translate-x-1/2"
+                  )}
+                  style={{ bottom: `calc(${Math.max(fill, (track / scale) * 100)}% + 12px)` }}
+                >
+                  <div className="flex gap-2.5 rounded-xl border border-slate-100 bg-white py-2.5 pr-4 pl-3 text-left shadow-[0_8px_24px_rgba(15,23,42,0.10)]">
+                    <span className="w-[3px] shrink-0 rounded-full bg-[#2a78d6]" aria-hidden />
+                    <div className="space-y-0.5">
+                      <div className="text-sm">
+                        <span className="font-semibold text-slate-900 tabular-nums">{b.display}</span>
+                        {b.detail && <span className="ml-2 text-slate-500">{b.detail}</span>}
+                      </div>
+                      <div className="text-xs text-slate-500">{b.label}</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </Bar>
+          )
+        })}
+      </div>
+      <div className="flex gap-2.5 sm:gap-3.5">
+        {bars.map((b, i) => (
+          <div key={b.key} className={cn("min-w-0 flex-1 text-center text-xs leading-snug", i === shown ? "text-slate-900" : "text-slate-500")}>
+            <span className="line-clamp-2">{b.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}

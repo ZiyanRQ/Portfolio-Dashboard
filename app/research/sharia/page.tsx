@@ -9,7 +9,7 @@ import { applySharia } from "@/lib/model"
 import { useDashboard } from "@/lib/store"
 import { StackBar } from "@/components/dashboard/charts"
 import { FundButton, sleeveSegments } from "@/components/dashboard/common"
-import { Callout, Delta, Kpi, PageHeader, Panel, RangeField, Segmented, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
+import { Callout, Delta, Kpi, KpiStrip, PageHeader, Panel, RangeField, Segmented, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
 type Pref = "none" | "modest" | "material" | "full" | "custom"
 
@@ -88,7 +88,7 @@ export default function ShariaPage() {
         </Panel>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          <KpiStrip className="grid-cols-2 xl:grid-cols-4">
             <Kpi label="Sharia exposure" value={fmtPct(m.sharia, 1)} sub={money(m.sharia * m.value)} provenance="calculated" />
             <Kpi label="Estimated opportunity cost" value={`${money(oppCost)} / yr`} sub={`${fmtNum(a.shariaShortfall, 1)} pp × Sharia sleeve`} provenance="assumption" />
             <Kpi
@@ -103,7 +103,7 @@ export default function ShariaPage() {
               sub={<Delta value={m.alphaProxy - rec.alphaProxy} display={`α ${fmtPP(m.alphaProxy - rec.alphaProxy)} vs recommended`} goodWhen="up" />}
               provenance="estimated"
             />
-          </div>
+          </KpiStrip>
 
           <Panel title="Portfolio weights after the change">
             <StackBar segments={sleeveSegments(m)} height={24} />

@@ -5,7 +5,7 @@ import { fmtNum, fmtPct } from "@/lib/format"
 import { useDashboard } from "@/lib/store"
 import { CapacityGauge, HBars, Meter, StackBar } from "@/components/dashboard/charts"
 import { FundButton, sleeveSegments } from "@/components/dashboard/common"
-import { Callout, Kpi, PageHeader, Panel, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
+import { Callout, Kpi, KpiStrip, PageHeader, Panel, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
 export default function ProgressPage() {
   const { model, state, money, openFund } = useDashboard()
@@ -22,14 +22,14 @@ export default function ProgressPage() {
         description="The actual allocation after the actions marked complete, against the start point and the target."
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+      <KpiStrip className="grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
         <Kpi label="Progress by value" value={fmtPct(t.valueProgress, 0)} sub={<Meter value={t.valueProgress} className="mt-1" />} provenance="calculated" />
         <Kpi label="Actions complete" value={`${t.completed} / ${model.actions.length}`} sub={<Meter value={t.countProgress} className="mt-1" />} provenance="calculated" />
         <Kpi label="Cash awaiting reinvestment" value={money(t.cash)} sub="Bank account (base tier)" provenance="calculated" tone={t.cash > 0 ? "amber" : undefined} />
         <Kpi label="Regular-plan exposure left" value={fmtPct(actual.regularWeight, 0)} provenance="calculated" tone={actual.regularWeight > 0 ? "amber" : "green"} />
         <Kpi label="Actual equity / beta" value={`${fmtPct(actual.equity, 0)} / ${fmtNum(actual.beta)}`} provenance="estimated" />
         <Kpi label="C619 utilisation now" value={fmtPct(comp.util, 1)} sub={`At B17 = ${money(state.b17)}`} provenance="unconfirmed" tone={comp.tone} />
-      </div>
+      </KpiStrip>
 
       {t.fundingGap > 0 && (
         <Callout tone="red" title="Funding gap">

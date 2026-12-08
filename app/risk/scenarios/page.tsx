@@ -10,7 +10,7 @@ import { projectScenario, SCENARIO_PRESETS, type PresetKey, type ScenarioInputs 
 import { useDashboard } from "@/lib/store"
 import { ChartFrame, ChartTip } from "@/components/dashboard/charts"
 import { Button } from "@/components/ui/button"
-import { Callout, Kpi, PageHeader, Panel, RangeField, Segmented, TableWrap, Td, Th } from "@/components/dashboard/ui"
+import { Callout, Kpi, KpiStrip, PageHeader, Panel, RangeField, Segmented, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
 const NOMINAL = "#2a78d6"
 const REAL = "#eb6834"
@@ -114,7 +114,7 @@ export default function ScenariosPage() {
         </Panel>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          <KpiStrip className="grid-cols-2 xl:grid-cols-4">
             <Kpi label="Expected nominal return" value={fmtRate(r.steadyReturn, 2)} sub={`Net of ${state.assumptions.directTer}% Direct-plan cost`} provenance="assumption" />
             <Kpi label="Expected real return" value={fmtRate(r.realReturn, 2)} sub={`After ${s.inflation}% inflation`} provenance="assumption" />
             <Kpi label="Year-1 return" value={fmtRate(r.year1Return, 1, true)} sub={s.year1Override ? "Includes the drawdown year" : "Includes rate revaluation"} provenance="assumption" tone={r.year1Return < 0 ? "red" : undefined} />
@@ -123,7 +123,7 @@ export default function ScenariosPage() {
             <Kpi label="Estimated income, year 1" value={money(r.incomeYear1)} sub="Accrual from debt + liquidity sleeves" provenance="assumption" />
             <Kpi label="Stress: equities −20% (1:1)" value={fmtRate(r.stressLoss20, 1, true)} sub={money((r.stressLoss20 / 100) * PORTFOLIO_VALUE, { sign: true })} provenance="assumption" />
             <Kpi label="Starting corpus" value={money(PORTFOLIO_VALUE)} provenance="measured" />
-          </div>
+          </KpiStrip>
 
           <Panel
             title="Projected corpus"

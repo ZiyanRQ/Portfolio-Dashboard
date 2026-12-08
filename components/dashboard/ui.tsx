@@ -169,12 +169,12 @@ export function PageHeader({
 }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="min-w-0 max-w-3xl space-y-2">
-        {eyebrow && <div className="text-xs font-medium tracking-wide text-[#2a78d6]">{eyebrow}</div>}
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900 md:text-[28px] md:leading-tight">{title}</h2>
-        {description && <p className="text-[15px] leading-relaxed text-slate-500">{description}</p>}
+      <div className="min-w-0 max-w-4xl space-y-2">
+        {eyebrow && <div className="text-sm text-slate-400">{eyebrow}</div>}
+        <h2 className="text-[34px] leading-[1.1] font-normal tracking-tight text-slate-950 md:text-[44px]">{title}</h2>
+        {description && <p className="pt-1 text-base leading-relaxed text-slate-500">{description}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
     </div>
   )
 }
@@ -183,7 +183,7 @@ export function SectionTabs({ tabs }: { tabs: { href: string; label: string }[] 
   const pathname = usePathname()
   return (
     <nav aria-label="Section" className="-mx-1 overflow-x-auto">
-      <div className="inline-flex min-w-max gap-1 rounded-full bg-slate-200/50 p-1">
+      <div className="inline-flex min-w-max gap-1">
         {tabs.map((t) => {
           const active = pathname === t.href
           return (
@@ -192,10 +192,8 @@ export function SectionTabs({ tabs }: { tabs: { href: string; label: string }[] 
               href={t.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "rounded-full px-4 py-1.5 text-sm whitespace-nowrap transition-colors",
-                active
-                  ? "bg-white font-medium text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
-                  : "text-slate-500 hover:text-slate-900"
+                "rounded-xl px-4 py-2 text-[15px] whitespace-nowrap transition-colors",
+                active ? "bg-slate-200/60 text-slate-900" : "text-slate-500 hover:text-slate-900"
               )}
             >
               {t.label}
@@ -225,18 +223,18 @@ export function Panel({
   footer?: React.ReactNode
 }) {
   return (
-    <section className={cn("flex min-w-0 flex-col rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]", className)}>
+    <section className={cn("flex min-w-0 flex-col rounded-3xl border border-slate-200/80 bg-white", className)}>
       {(title || actions) && (
-        <header className="flex flex-wrap items-start justify-between gap-3 px-6 pt-5">
+        <header className="flex flex-wrap items-start justify-between gap-3 px-7 pt-6">
           <div className="min-w-0 space-y-1">
-            {title && <h3 className="text-[15px] font-semibold text-slate-900">{title}</h3>}
-            {description && <p className="text-[13px] leading-relaxed text-slate-400">{description}</p>}
+            {title && <h3 className="text-lg font-medium tracking-tight text-slate-900">{title}</h3>}
+            {description && <p className="text-sm leading-relaxed text-slate-500">{description}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </header>
       )}
-      <div className={cn("min-w-0 flex-1 px-6 pt-5 pb-6", bodyClassName)}>{children}</div>
-      {footer && <footer className="border-t border-slate-100 px-6 py-3.5 text-xs text-slate-500">{footer}</footer>}
+      <div className={cn("min-w-0 flex-1 px-7 pt-5 pb-7", bodyClassName)}>{children}</div>
+      {footer && <footer className="border-t border-slate-100 px-7 py-4 text-sm text-slate-500">{footer}</footer>}
     </section>
   )
 }
@@ -245,17 +243,22 @@ export function Kpi({
   label,
   value,
   sub,
+  delta,
   provenance,
   tone,
   href,
+  size = "md",
   className,
 }: {
   label: string
   value: React.ReactNode
   sub?: React.ReactNode
+  /** Small change marker shown beside the value (e.g. a <Delta />). */
+  delta?: React.ReactNode
   provenance?: ProvenanceKind
   tone?: Tone
   href?: string
+  size?: "md" | "lg"
   className?: string
 }) {
   const dot =
@@ -271,33 +274,167 @@ export function Kpi({
   const body = (
     <div
       className={cn(
-        "flex h-full flex-col gap-1 rounded-2xl border border-slate-200/70 bg-white px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]",
-        href && "transition-colors hover:border-slate-300",
+        "group/kpi flex h-full flex-col gap-3 bg-white",
+        size === "lg" ? "px-8 py-8" : "px-6 py-6",
+        href && "transition-colors hover:bg-slate-50/70",
         className
       )}
     >
-      <div className="flex min-h-[2lh] items-start justify-between gap-2 text-[13px] leading-snug">
-        <span className="flex items-baseline gap-1.5 text-slate-500">
-          {dot && <span className={cn("size-1.5 shrink-0 -translate-y-px rounded-full", dot)} aria-hidden />}
+      <div className={cn("flex items-start justify-between gap-2", size === "lg" && "min-h-[2lh] text-[15px] leading-normal")}>
+        <span className={cn("flex items-baseline gap-2 font-medium text-slate-700", size === "lg" ? "text-[15px]" : "text-sm")}>
+          {dot && <span className={cn("size-1.5 shrink-0 -translate-y-0.5 rounded-full", dot)} aria-hidden />}
           {label}
         </span>
-        {href && <ArrowUpRight className="size-3.5 shrink-0 text-slate-300" aria-hidden />}
+        {href && <ArrowUpRight className="size-4 shrink-0 text-slate-300 transition-colors group-hover/kpi:text-slate-500" aria-hidden />}
       </div>
-      <div className="space-y-2">
-        <div className="text-2xl leading-tight font-semibold tracking-tight text-slate-900 tabular-nums">{value}</div>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <div className={cn("flex flex-wrap items-baseline gap-x-2.5 gap-y-1", size === "lg" ? "pt-6" : "pt-2")}>
+        <span
+          className={cn(
+            "leading-none font-normal tracking-tight text-slate-950 tabular-nums",
+            size === "lg" ? "text-[52px]" : "text-[30px]"
+          )}
+        >
+          {value}
+        </span>
+        {delta && <span className="text-sm">{delta}</span>}
+      </div>
+      {(sub || provenance) && (
+        <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1">
+          {sub && <span className="text-[13px] leading-snug text-slate-500">{sub}</span>}
           {provenance && <Provenance kind={provenance} />}
-          {sub && <span className="text-xs leading-snug text-slate-400">{sub}</span>}
         </div>
-      </div>
+      )}
     </div>
   )
   return href ? (
-    <Link href={href} className="block h-full">
+    <Link href={href} className="block h-full bg-white">
       {body}
     </Link>
   ) : (
     body
+  )
+}
+
+/** Hairline-divided strip of KPI cells. */
+export function KpiStrip({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={cn("grid gap-px overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-200/80", className)}>
+      {children}
+    </div>
+  )
+}
+
+/** Small in-panel tabs ("Projects | Members" style). */
+export function PillTabs<T extends string>({
+  options,
+  value,
+  onChange,
+  className,
+}: {
+  options: { value: T; label: React.ReactNode }[]
+  value: T
+  onChange: (v: T) => void
+  className?: string
+}) {
+  return (
+    <div role="tablist" className={cn("inline-flex shrink-0 gap-1", className)}>
+      {options.map((o) => {
+        const active = o.value === value
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onChange(o.value)}
+            className={cn(
+              "rounded-xl px-4 py-2 text-sm whitespace-nowrap transition-colors",
+              active ? "bg-slate-100 font-medium text-slate-900" : "text-slate-500 hover:text-slate-900"
+            )}
+          >
+            {o.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Outlined button-style link. */
+export function ButtonLink({
+  href,
+  children,
+  variant = "outline",
+  className,
+}: {
+  href: string
+  children: React.ReactNode
+  variant?: "outline" | "dark"
+  className?: string
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium whitespace-nowrap transition-colors",
+        variant === "dark"
+          ? "bg-slate-900 text-white shadow-[0_2px_6px_rgba(15,23,42,0.25)] hover:bg-slate-800"
+          : "border border-slate-200 bg-white text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-slate-300",
+        className
+      )}
+    >
+      {children}
+    </Link>
+  )
+}
+
+/** Usage-style progress bar with an optional value/limit readout and markers. */
+export function UsageBar({
+  label,
+  value,
+  limit,
+  fraction,
+  markers = [],
+  tone = "blue",
+}: {
+  label: React.ReactNode
+  value: React.ReactNode
+  limit?: React.ReactNode
+  /** 0–1 position of the fill. */
+  fraction: number
+  markers?: { at: number; label: string }[]
+  tone?: "blue" | "red" | "amber" | "green"
+}) {
+  const fill = tone === "red" ? "bg-red-500" : tone === "amber" ? "bg-amber-400" : tone === "green" ? "bg-emerald-500" : "bg-[#2a78d6]"
+  return (
+    <div className="space-y-2.5">
+      <div className="flex items-baseline justify-between gap-3 text-[15px]">
+        <span className="text-slate-800">{label}</span>
+        <span className="tabular-nums">
+          <span className="font-semibold text-slate-900">{value}</span>
+          {limit && <span className="text-slate-400">/{limit}</span>}
+        </span>
+      </div>
+      <div className="relative h-1.5 rounded-full bg-slate-100">
+        <div className={cn("h-full rounded-full transition-[width] duration-300", fill)} style={{ width: `${Math.max(0, Math.min(1, fraction)) * 100}%` }} />
+        {markers.map((m) => (
+          <span key={m.label} className="absolute -top-1 h-3.5 w-px bg-slate-400" style={{ left: `${m.at * 100}%` }} title={m.label} />
+        ))}
+      </div>
+      {markers.length > 0 && (
+        <div className="relative h-3 text-[11px] text-slate-400">
+          {markers.map((m, i) => (
+            <span
+              key={m.label}
+              className={cn("absolute whitespace-nowrap", i === 0 && markers.length > 1 ? "-translate-x-full pr-1.5" : "pl-1.5")}
+              style={{ left: `${m.at * 100}%` }}
+            >
+              {m.label}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -322,7 +459,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={ariaLabel}
-      className={cn("inline-flex shrink-0 rounded-full bg-slate-100 p-0.5", className)}
+      className={cn("inline-flex shrink-0 rounded-xl bg-slate-100 p-1", className)}
     >
       {options.map((o) => {
         const active = o.value === value
@@ -334,7 +471,7 @@ export function Segmented<T extends string>({
             aria-checked={active}
             onClick={() => onChange(o.value)}
             className={cn(
-              "rounded-full font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none",
+              "rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none",
               size === "xs" ? "px-2.5 py-0.5 text-xs" : "px-3 py-1 text-xs sm:text-[13px]",
               active ? "bg-white text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.1)]" : "text-slate-500 hover:text-slate-800"
             )}
@@ -591,7 +728,7 @@ export function Formula({ children }: { children: React.ReactNode }) {
 
 export function TableWrap({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("-mx-6 overflow-x-auto px-6", className)}>
+    <div className={cn("-mx-7 overflow-x-auto px-7", className)}>
       <table className="w-full min-w-max border-collapse text-sm">{children}</table>
     </div>
   )

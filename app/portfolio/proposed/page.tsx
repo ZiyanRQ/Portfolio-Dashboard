@@ -8,7 +8,7 @@ import { useDashboard } from "@/lib/store"
 import { StackBar } from "@/components/dashboard/charts"
 import { classSegments, clauseLabel, FundButton, limitChecks, LimitList, sleeveSegments } from "@/components/dashboard/common"
 import { Button } from "@/components/ui/button"
-import { Callout, Kpi, NA, PageHeader, Panel, Provenance, Swatch, TableWrap, Td, Th } from "@/components/dashboard/ui"
+import { Callout, Kpi, KpiStrip, NA, PageHeader, Panel, Provenance, Swatch, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
 export default function ProposedPortfolioPage() {
   const { model, money, resetSlots } = useDashboard()
@@ -39,7 +39,7 @@ export default function ProposedPortfolioPage() {
         </Callout>
       )}
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+      <KpiStrip className="grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
         <Kpi label="Equity / income / liquidity" value={`${fmtPct(m.equity, 0)} / ${fmtPct(m.fixedIncome, 0)} / ${fmtPct(m.liquidity, 0)}`} provenance="calculated" />
         <Kpi label="Whole-portfolio beta" value={`~${fmtNum(m.beta)}`} sub={`Equity sleeve ~${m.equitySleeveBeta === null ? "—" : fmtNum(m.equitySleeveBeta)}`} provenance="estimated" />
         <Kpi label="Alpha proxy" value={fmtPP(m.alphaProxy)} provenance="estimated" />
@@ -53,7 +53,7 @@ export default function ProposedPortfolioPage() {
           tone={comp.tone}
           href="/legal/b17"
         />
-      </div>
+      </KpiStrip>
 
       <Panel title="Allocation by portfolio role">
         <StackBar segments={sleeveSegments(m)} height={26} />

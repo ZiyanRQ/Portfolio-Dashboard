@@ -3,7 +3,7 @@
 import { fmtNum, fmtPct } from "@/lib/format"
 import { PORTFOLIO_LABELS } from "@/lib/model"
 import { useDashboard } from "@/lib/store"
-import { Callout, Kpi, NumberField, PageHeader, Panel, Segmented, TableWrap, Td, Th } from "@/components/dashboard/ui"
+import { Callout, Kpi, KpiStrip, NumberField, PageHeader, Panel, Segmented, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
 const LAKH = 100_000
 
@@ -69,7 +69,7 @@ export default function LiquidityPage() {
         </Panel>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          <KpiStrip className="grid-cols-2 xl:grid-cols-4">
             <Kpi label="Required reserve" value={hasInput ? money(required) : "Requires input"} sub={`${l.months} month${l.months > 1 ? "s" : ""} of expenditure`} provenance={hasInput ? "assumption" : "na"} />
             <Kpi label="Current liquid assets" value={money(cur.total)} sub={`ABSL Liquid ${fmtPct(model.current.liquidity, 1)}`} provenance="measured" tone={hasInput ? (cur.total >= required ? "green" : "red") : undefined} />
             <Kpi label="Proposed liquid allocation" value={money(pro.total)} sub={`${fmtPct(model.proposed.liquidity, 0)} liquid${l.includeDebt ? " + debt funds" : ""}`} provenance="calculated" tone={hasInput ? (pro.total >= required ? "green" : "red") : undefined} />
@@ -79,7 +79,7 @@ export default function LiquidityPage() {
               sub={hasInput ? `Current: ${fmtNum(cur.total / monthly, 1)} months` : "Enter monthly costs"}
               provenance={hasInput ? "calculated" : "na"}
             />
-          </div>
+          </KpiStrip>
 
           {hasInput && (
             <Panel title="Shortfall / surplus against the reserve target">

@@ -8,7 +8,7 @@ import type { TradeAction } from "@/lib/model"
 import { useDashboard, type ActionStatus } from "@/lib/store"
 import { Meter } from "@/components/dashboard/charts"
 import { SharedStatus } from "@/components/dashboard/shared-status"
-import { Callout, Kpi, PageHeader, Panel, Segmented, StatusPill, type Tone } from "@/components/dashboard/ui"
+import { Callout, Kpi, KpiStrip, PageHeader, Panel, Segmented, StatusPill, type Tone } from "@/components/dashboard/ui"
 
 const STATUS_TONE: Record<ActionStatus, Tone> = { "Not started": "neutral", "In progress": "blue", Complete: "green", Blocked: "red" }
 
@@ -71,14 +71,14 @@ export default function PlanPage() {
         </Callout>
       )}
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+      <KpiStrip className="grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
         <Kpi label="Actions" value={actions.length} sub={`${model.transition.completed} complete`} provenance="calculated" />
         <Kpi label="Total sells" value={money(sells.reduce((s, a) => s + a.tradeAmount, 0))} provenance="calculated" />
         <Kpi label="Total buys" value={money(buys.reduce((s, a) => s + a.tradeAmount, 0))} provenance="calculated" />
         <Kpi label="Regular → Direct switch" value={money(switches[0]?.tradeAmount ?? 0)} provenance="calculated" />
         <Kpi label="Gains crystallised (approx.)" value={money(realised)} sub="Pro-rata of reported gains; FIFO lots apply" provenance="estimated" />
         <Kpi label="Progress (by value)" value={fmtPct(model.transition.valueProgress, 0)} sub={<Meter value={model.transition.valueProgress} className="mt-1" />} provenance="calculated" href="/implementation/progress" />
-      </div>
+      </KpiStrip>
 
       <Panel title="Sequence">
         <ol className="space-y-5">

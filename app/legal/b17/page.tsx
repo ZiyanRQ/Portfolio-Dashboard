@@ -9,7 +9,7 @@ import { fmtPct } from "@/lib/format"
 import { compliance } from "@/lib/model"
 import { useDashboard } from "@/lib/store"
 import { CapacityGauge, ChartFrame, ChartTip } from "@/components/dashboard/charts"
-import { Callout, Kpi, NumberField, PageHeader, Panel, RangeField, SelectField, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
+import { Callout, Kpi, KpiStrip, NumberField, PageHeader, Panel, RangeField, SelectField, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
 const CRORE = 10_000_000
 const STATUSES: AssumptionStatus[] = ["Unconfirmed", "Confirmed", "Open item", "Adopted"]
@@ -119,7 +119,7 @@ export default function B17Page() {
             </div>
           </Panel>
 
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          <KpiStrip className="grid-cols-2 xl:grid-cols-4">
             <Kpi label="Total trust money" value={money(pro.total)} sub={`${money(PORTFOLIO_VALUE)} portfolio + ${money(x)}`} provenance="unconfirmed" />
             <Kpi label="50% Circular 619 maximum" value={money(pro.legalCap)} provenance="calculated" />
             <Kpi label="45% internal working ceiling" value={money(pro.workingCap)} provenance="calculated" />
@@ -128,7 +128,7 @@ export default function B17Page() {
             <Kpi label="Proposed C619 exposure" value={money(pro.c619Amount)} sub={`${fmtPct(pro.util, 1)} of trust money`} provenance="calculated" tone={pro.tone} />
             <Kpi label="Remaining headroom (to 45%)" value={money(pro.headroomWorking, { sign: true })} sub={`To 50%: ${money(pro.headroomLegal, { sign: true })}`} provenance="calculated" />
             <Kpi label="Must migrate to base tier" value={money(pro.migration)} sub="Into direct G-Secs / deposits" provenance="unconfirmed" tone={pro.migration > 0 ? "amber" : "green"} />
-          </div>
+          </KpiStrip>
         </div>
       </div>
 

@@ -4,7 +4,7 @@ import { MONITORING_TASKS, TASK_STATUSES, type Frequency, type MonitoringTask, t
 import { LIMITS, RECOMMENDED_SLOTS } from "@/lib/data/portfolio"
 import { fmtDate, fmtPct, todayISO } from "@/lib/format"
 import { useDashboard } from "@/lib/store"
-import { Kpi, PageHeader, Panel, StatusPill, type Tone } from "@/components/dashboard/ui"
+import { Kpi, KpiStrip, PageHeader, Panel, StatusPill, type Tone } from "@/components/dashboard/ui"
 import { SharedStatus } from "@/components/dashboard/shared-status"
 
 const TONE: Record<TaskStatus, Tone> = {
@@ -70,11 +70,11 @@ export default function CalendarPage() {
         actions={<SharedStatus />}
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+      <KpiStrip className="grid-cols-2 md:grid-cols-5">
         {counts.map(({ s, n }) => (
           <Kpi key={s} label={s} value={n} tone={n > 0 ? (TONE[s] === "neutral" ? undefined : TONE[s]) : undefined} />
         ))}
-      </div>
+      </KpiStrip>
 
       {(["Monthly", "Quarterly", "Annual"] as Frequency[]).map((freq) => (
         <Panel key={freq} title={freq} description={freq === "Annual" ? "Next due at financial-year end (31 March)" : freq === "Quarterly" ? "Quarter-end reviews" : "Month-end checks"}>

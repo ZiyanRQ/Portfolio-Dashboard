@@ -4,18 +4,11 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Popover } from "@base-ui/react/popover"
 import {
-  Activity,
   ChevronDown,
-  ClipboardCheck,
-  LayoutDashboard,
-  ListChecks,
   Lock,
   LogIn,
   LogOut,
-  PieChart,
   RefreshCw,
-  Scale,
-  Search,
   UserRound,
 } from "lucide-react"
 
@@ -33,12 +26,12 @@ function FxPopover() {
 
   return (
     <Popover.Root>
-      <Popover.Trigger className="inline-flex h-8 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-xs text-slate-600 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:outline-none">
+      <Popover.Trigger className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-600 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:outline-none">
         <span className={cn("size-1.5 rounded-full", rateInfo.mode === "live" ? "bg-emerald-500" : "bg-slate-400")} />
-        <span className="hidden tabular-nums lg:inline">
+        <span className="hidden tabular-nums xl:inline">
           1 {code} = ₹{rates[code].toFixed(2)}
         </span>
-        <span className="lg:hidden">FX</span>
+        <span className="xl:hidden">FX</span>
         <span className="hidden text-slate-400 2xl:inline">
           · {rateInfo.mode === "live" ? "Live" : "Fixed"} · {fmtDate(rateInfo.asOf)}
         </span>
@@ -150,21 +143,21 @@ function AuthControl() {
     return (
       <Link
         href="/login"
-        className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#0f1f3d] px-3.5 text-xs font-medium text-white hover:bg-[#1a2f57] "
+        className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-slate-300 "
       >
         <LogIn className="size-3.5" /> Sign in
       </Link>
     )
   }
   return (
-    <div className="inline-flex h-8 items-center gap-1 rounded-full border border-slate-200 bg-white pl-3 text-xs text-slate-700">
+    <div className="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white pl-3 text-xs text-slate-700">
       <UserRound className="size-3.5 text-slate-400" />
       <span className="max-w-24 truncate font-medium">{user}</span>
       <button
         type="button"
         onClick={() => signOut()}
         title="Sign out"
-        className="ml-1 inline-flex h-full items-center gap-1 rounded-r-full border-l border-slate-200 px-2.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+        className="ml-1 inline-flex h-full items-center gap-1 rounded-r-xl border-l border-slate-200 px-2.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900"
       >
         <LogOut className="size-3.5" />
         <span className="hidden sm:inline">Sign out</span>
@@ -174,21 +167,21 @@ function AuthControl() {
 }
 
 const NAV = [
-  { title: "Overview", href: "/", icon: LayoutDashboard },
-  { title: "Portfolio", href: "/portfolio", icon: PieChart },
-  { title: "Risk & Performance", href: "/risk", icon: Activity },
-  { title: "Legal & Compliance", href: "/legal", icon: Scale },
-  { title: "Fund Research", href: "/research", icon: Search },
-  { title: "Implementation", href: "/implementation", icon: ListChecks },
-  { title: "Governance", href: "/governance", icon: ClipboardCheck },
+  { title: "Overview", href: "/" },
+  { title: "Portfolio", href: "/portfolio" },
+  { title: "Risk & Performance", href: "/risk" },
+  { title: "Legal & Compliance", href: "/legal" },
+  { title: "Fund Research", href: "/research" },
+  { title: "Implementation", href: "/implementation" },
+  { title: "Governance", href: "/governance" },
 ] as const
 
 function MainNav() {
   const pathname = usePathname()
   const { user, loading } = useAuth()
   return (
-    <nav aria-label="Main" className="-mb-px overflow-x-auto">
-      <ul className="flex min-w-max items-center gap-1">
+    <nav aria-label="Main" className="-mb-px min-w-0 overflow-x-auto">
+      <ul className="flex min-w-max items-center gap-7">
         {NAV.map((item) => {
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
           const locked = !loading && !user && PROTECTED_PREFIXES.includes(item.href)
@@ -199,13 +192,10 @@ function MainNav() {
                 aria-current={active ? "page" : undefined}
                 title={locked ? `${item.title} — sign in required` : undefined}
                 className={cn(
-                  "inline-flex items-center gap-2 border-b-2 px-3 py-3 text-sm whitespace-nowrap transition-colors",
-                  active
-                    ? "border-[#2a78d6] font-medium text-slate-900"
-                    : "border-transparent text-slate-500 hover:text-slate-900"
+                  "inline-flex items-center gap-1.5 border-b-2 py-5 text-[15px] whitespace-nowrap transition-colors",
+                  active ? "border-slate-900 text-slate-950" : "border-transparent text-slate-500 hover:text-slate-900"
                 )}
               >
-                <item.icon className={cn("size-4", active ? "text-[#2a78d6]" : "text-slate-400")} />
                 {item.title}
                 {locked && <Lock className="size-3 text-slate-300" />}
               </Link>
@@ -221,24 +211,21 @@ export function DashboardHeader() {
   const { state, set, money } = useDashboard()
   const { identity, identityRevealed } = useAuth()
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-      <div className="mx-auto w-full max-w-[1320px] px-5 md:px-10">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 pb-2">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5" title="Trust Portfolio Analytics — trustee decision support">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-[#0f1f3d] text-[11px] font-semibold tracking-wide text-white">
-              TP
-            </span>
-            <span className="hidden text-sm font-semibold text-slate-900 sm:inline">Trust Portfolio Analytics</span>
-          </Link>
-          <div className="hidden h-6 w-px bg-slate-200 md:block" />
-          <div className="min-w-0 flex-1 leading-tight">
-            <div className="truncate text-sm font-medium text-slate-900">{identity.name}</div>
-            <div className="hidden truncate text-xs text-slate-400 sm:block">
+    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+      <div className="border-b border-slate-100">
+        <div className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2.5 md:px-10">
+          <div className="flex min-w-0 flex-1 items-center gap-x-3 text-xs">
+            <Link href="/" className="shrink-0 font-semibold text-slate-900">
+              Trust Portfolio Analytics
+            </Link>
+            <span className="hidden text-slate-300 sm:inline">/</span>
+            <span className="hidden shrink-0 font-medium text-slate-700 sm:inline">{identity.name}</span>
+            <span className="hidden min-w-0 truncate text-slate-400 lg:inline">
               {identityRevealed ? identity.reference : "Identifying details hidden — sign in to view"} · Securities portfolio ·{" "}
               {money(PORTFOLIO_VALUE)} · Draft for trustee review, Sept 2026
-            </div>
+            </span>
           </div>
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <Segmented<Currency>
               ariaLabel="Currency"
               value={state.currency}
@@ -249,6 +236,8 @@ export function DashboardHeader() {
             <AuthControl />
           </div>
         </div>
+      </div>
+      <div className="mx-auto w-full max-w-[1320px] px-5 md:px-10">
         <MainNav />
       </div>
     </header>

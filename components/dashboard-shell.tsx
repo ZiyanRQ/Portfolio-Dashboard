@@ -35,7 +35,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     <AuthProvider>
       <DashboardProvider>
         <TooltipProvider>
-          <div className="flex min-h-svh flex-col bg-[#f7f8fa]">
+          <div className="flex min-h-svh flex-col bg-[#fafafa]">
             <DashboardHeader />
             <main className="mx-auto flex w-full max-w-[1320px] min-w-0 flex-1 flex-col gap-8 px-5 py-8 md:px-10 md:py-10">
               {children}

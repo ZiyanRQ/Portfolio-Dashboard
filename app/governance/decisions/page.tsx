@@ -2,7 +2,7 @@
 
 import { DECISION_STATUSES, TRUSTEE_DECISIONS, type DecisionStatus } from "@/lib/data/governance"
 import { useDashboard } from "@/lib/store"
-import { Kpi, PageHeader, Panel, StatusPill, TableWrap, Td, Th, type Tone } from "@/components/dashboard/ui"
+import { Kpi, KpiStrip, PageHeader, Panel, StatusPill, TableWrap, Td, Th, type Tone } from "@/components/dashboard/ui"
 import { SharedStatus } from "@/components/dashboard/shared-status"
 
 const TONE: Record<DecisionStatus, Tone> = { Pending: "amber", Approved: "green", Deferred: "neutral", Rejected: "red" }
@@ -37,11 +37,11 @@ export default function DecisionsPage() {
         actions={<SharedStatus />}
       />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <KpiStrip className="grid-cols-2 md:grid-cols-4">
         {counts.map(({ s, n }) => (
           <Kpi key={s} label={s} value={n} tone={n > 0 && s !== "Deferred" ? TONE[s] : undefined} />
         ))}
-      </div>
+      </KpiStrip>
 
       <div className="grid gap-6 lg:grid-cols-2">
         {TRUSTEE_DECISIONS.map((d) => {

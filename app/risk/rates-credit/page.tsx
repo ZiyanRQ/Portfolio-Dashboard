@@ -8,7 +8,7 @@ import { durationImpact, PORTFOLIO_LABELS, rateShock, type PortfolioKey } from "
 import { useDashboard } from "@/lib/store"
 import { StackBar } from "@/components/dashboard/charts"
 import { FundButton } from "@/components/dashboard/common"
-import { Callout, Formula, Kpi, NA, PageHeader, Panel, Provenance, RangeField, Segmented, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
+import { Callout, Formula, Kpi, KpiStrip, NA, PageHeader, Panel, Provenance, RangeField, Segmented, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
 const KEYS: PortfolioKey[] = ["current", "proposed", "fallback"]
 const AAA = "#2a78d6"
@@ -85,12 +85,12 @@ export default function RatesCreditPage() {
         </Panel>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          <KpiStrip className="grid-cols-2 xl:grid-cols-4">
             <Kpi label="Debt sleeve impact" value={sleeveValue > 0 ? fmtRate((sleeveImpact / sleeveValue) * 100, 2, true) : "—"} sub={money(sleeveImpact, { sign: true })} provenance="estimated" />
             <Kpi label="Whole-portfolio impact" value={fmtRate(portfolioPct, 2, true)} sub={money((portfolioPct / 100) * m.value, { sign: true })} provenance="estimated" />
             <Kpi label="Debt-sleeve duration" value={m.duration.fiSleeve === null ? "—" : `${fmtNum(m.duration.fiSleeve)} yrs`} provenance="estimated" />
             <Kpi label="Duration coverage" value={fmtPct(m.duration.coverage, 0)} sub={m.duration.missing.length ? `Missing: ${m.duration.missing.join(", ")}` : "All income holdings"} provenance={m.duration.coverage < 1 ? "na" : "measured"} />
-          </div>
+          </KpiStrip>
 
           <Panel title={`Impact by holding at ${dy > 0 ? "+" : ""}${dy.toFixed(2)} pp — ${PORTFOLIO_LABELS[state.portfolioView]}`}>
             {income.length === 0 ? (

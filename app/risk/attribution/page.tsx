@@ -6,7 +6,7 @@ import { PORTFOLIO_LABELS, type PortfolioKey } from "@/lib/model"
 import { useDashboard } from "@/lib/store"
 import { ChartFrame, Waterfall } from "@/components/dashboard/charts"
 import { FundButton } from "@/components/dashboard/common"
-import { Callout, Formula, Kpi, NA, PageHeader, Panel, Segmented, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
+import { Callout, Formula, Kpi, KpiStrip, NA, PageHeader, Panel, Segmented, StatusPill, TableWrap, Td, Th } from "@/components/dashboard/ui"
 
 const KEYS: PortfolioKey[] = ["current", "proposed", "fallback"]
 
@@ -92,12 +92,12 @@ export default function AttributionPage() {
         series and one documented benchmark (open item O10). Beta likewise weights reported fund betas.
       </Callout>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <KpiStrip className="grid-cols-2 md:grid-cols-4">
         <Kpi label="Portfolio beta" value={fmtNum(m.beta, 3)} sub={<Formula>β ≈ Σ(wᵢ × βᵢ)</Formula>} provenance="estimated" />
         <Kpi label="Equity-sleeve beta" value={m.equitySleeveBeta === null ? "—" : fmtNum(m.equitySleeveBeta, 3)} sub={`= ${fmtNum(m.beta, 3)} ÷ ${fmtPct(m.equity, 1)} equity`} provenance="estimated" />
         <Kpi label="Alpha-attribution proxy" value={fmtPP(m.alphaProxy, 3)} sub={<Formula>α ≈ Σ(wᵢ × αᵢ)</Formula>} provenance="estimated" />
         <Kpi label="Alpha split" value={`${fmtPP(equityAlpha, 3)} / ${fmtPP(otherAlpha, 3)}`} sub="Equity / debt + liquidity" provenance="estimated" />
-      </div>
+      </KpiStrip>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Alpha contribution (waterfall)" description="Blue adds, red subtracts. Click a bar for the fund profile.">
